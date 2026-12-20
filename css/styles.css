@@ -526,3 +526,22 @@ section{position:relative}
   .process li .cx-in span{padding-top:6px}
   .process .bar{margin-top:10px}
 }
+
+/* =========================================================
+   SEO: subtítulo del h1 y preguntas frecuentes
+   ========================================================= */
+.h1-sub{display:block;font:600 clamp(14px,1.3vw,16px)/1.4 var(--body);text-transform:none;letter-spacing:0;color:rgba(255,255,255,.7);margin-bottom:12px}
+.faq{background:#fff;color:var(--ink);padding:clamp(60px,8vw,100px) 0}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:start}
+.faq-head h2{font-size:clamp(26px,3.4vw,40px);color:var(--violet)}
+.faq-head p{opacity:.7;max-width:36ch}
+.faq-list{display:grid;gap:12px}
+.faq-item{border-radius:20px;background:var(--paper);box-shadow:0 0 0 1px rgba(20,18,22,.06) inset;transition:background .3s,box-shadow .3s}
+.faq-item[open]{background:#fff;box-shadow:0 0 0 1.5px var(--violet) inset,0 20px 40px -26px rgba(60,30,140,.5)}
+.faq-item summary{display:flex;align-items:center;gap:16px;min-height:56px;padding:14px 20px;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary h3{margin:0;font-size:16px;flex:1}
+.faq-item .chev{flex:none;color:var(--violet)}
+.faq-item[open] .chev{transform:translateY(2px) rotate(-135deg)}
+.faq-item p{margin:0;padding:0 20px 18px;font-size:15.5px;color:#4a4652;max-width:70ch}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}}

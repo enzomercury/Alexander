@@ -46,3 +46,10 @@ Desarrollado por [erdevs.com](https://erdevs.com).
 ## Al publicar cambios
 
 En `index.html`, los archivos CSS y JS llevan `?v=...`. Cambiá ese número cada vez que publiques para que los navegadores no muestren una versión vieja guardada.
+
+## Buscadores e IA
+
+- `index.html` tiene título y descripción con «diseño gráfico», «branding», «Ciudad de la Costa» y «Uruguay», datos estructurados (schema.org: estudio, persona, servicios y preguntas frecuentes) y una sección visible de preguntas frecuentes. Si cambiás las preguntas, cambialas también en el bloque `application/ld+json`.
+- `robots.txt` permite buscadores y asistentes de IA, y apunta al `sitemap.xml`.
+- `llms.txt` resume el estudio en texto simple para asistentes de IA. Actualizalo cuando sumes trabajos o servicios.
+- Al publicar cambios grandes, actualizá `lastmod` en `sitemap.xml`.

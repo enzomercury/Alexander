@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ousia.lat/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://ousia.lat/og-ousia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ousia.lat/assets/img/brand/alexander.webp</image:loc></image:image>
+    <image:image><image:loc>https://ousia.lat/assets/img/portfolio/ousia-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://ousia.lat/assets/img/roman/roman-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://ousia.lat/assets/img/portfolio/papeleria.webp</image:loc></image:image>
+    <image:image><image:loc>https://ousia.lat/assets/img/portfolio/jeep.webp</image:loc></image:image>
+    <image:image><image:loc>https://ousia.lat/assets/img/portfolio/remera-modelo.webp</image:loc></image:image>
+  </url>
+</urlset>

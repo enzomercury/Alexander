@@ -28,7 +28,7 @@ window.PROYECTOS = [
     portada: P + "ousia-08.webp",
     resumen:
       "Manual de marca completo para Ousia, estudio creativo de diseño gráfico e indumentaria. Un logotipo que une el tentáculo de un pulpo con las espirales del cosmos: el océano y el universo en un solo trazo.",
-    imagenes: [P + "ousia-01.webp", P + "ousia-07.webp", P + "ousia-08.webp", P + "ousia-03.webp", P + "ousia-04.webp", P + "ousia-05.webp", P + "ousia-06.webp"]
+    imagenes: [P + "ousia-01.webp", P + "ousia-02.webp", P + "ousia-07.webp", P + "ousia-08.webp", P + "ousia-03.webp", P + "ousia-04.webp", P + "ousia-05.webp", P + "ousia-06.webp"]
   },
   {
     id: "conrado",

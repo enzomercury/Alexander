@@ -28,6 +28,9 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 U = "https://ousia.lat/"
 GOOGLE = "ewkQBEtqdVnZIGNc73QBjNN-OPn44yYFhSl9Qy3Ofc8"
 BING = "756943299EF6974773EAA4D18A27338E"
+# Contacto para buscadores (solo en los datos estructurados, no se ve en la página)
+EMAIL = "ousiadesign34@gmail.com"
+TELEFONO = "+598 92 705 850"
 HOY = "2026-12-20"
 
 # ----------------------------------------------------------------------
@@ -325,6 +328,10 @@ def ld_json(k):
          "name": "Ousia", "alternateName": "Ousia Design", "description": d["org_desc"], "slogan": d["slogan"],
          "url": url, "logo": U + "assets/img/brand/icon-512.png", "image": U + "og-ousia.jpg",
          "address": DIRECCIONES, "areaServed": ZONAS, "availableLanguage": ["es", "pt"],
+         "email": EMAIL, "telephone": TELEFONO,
+         "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL,
+                          "telephone": TELEFONO, "url": "https://wa.me/59892705850",
+                          "areaServed": ["UY", "BR"], "availableLanguage": ["es", "pt"]},
          "founder": {"@id": U + "#alexander"}, "sameAs": ["https://www.instagram.com/ousia_design/"],
          "knowsAbout": d["knows"],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": d["catalog"], "itemListElement": [

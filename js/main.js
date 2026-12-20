@@ -298,10 +298,13 @@
     { i: "book", t: "Diseño editorial", d: "Revistas, catálogos y piezas impresas.", k: "k" },
     { i: "sign", t: "Señalética y espacios", d: "Pictogramas, señales, fachadas y ploteo vehicular.", k: "" }
   ];
-  $("#boxes").innerHTML = SERV.map(s => `
-    <div class="box3d ${s.k} reveal">
+  $("#boxes").innerHTML = SERV.map((s, i) => `
+    <div class="box3d ${s.k} reveal fold">
       <div class="top"></div><div class="side"></div>
-      <div class="front"><div class="bi">${svg(s.i)}</div><h3>${s.t}</h3><p>${s.d}</p></div>
+      <div class="front">
+        <button class="fold-head" aria-expanded="false" aria-controls="serv-${i}"><span class="bi">${svg(s.i)}</span><h3>${s.t}</h3><span class="chev" aria-hidden="true"></span></button>
+        <div class="cx" id="serv-${i}"><div class="cx-in"><p>${s.d}</p></div></div>
+      </div>
       <div class="shadow"></div>
     </div>`).join("");
 
@@ -311,7 +314,41 @@
     { t: "Diseñar", d: "Logotipo, color, tipografía, personaje y patrones." },
     { t: "Aplicar", d: "Llevar la marca a papelería, producto, espacios y redes." }
   ];
-  $("#steps").innerHTML = PASOS.map((p, i) => `<li><b>${p.t}</b><span>${p.d}</span><div class="bar"><i style="width:${(i + 1) * 25}%"></i></div></li>`).join("");
+  $("#steps").innerHTML = PASOS.map((p, i) => `<li class="fold">
+    <button class="fold-head" aria-expanded="false" aria-controls="paso-${i}"><b>${p.t}</b><span class="chev" aria-hidden="true"></span></button>
+    <div class="cx" id="paso-${i}"><div class="cx-in"><span>${p.d}</span></div></div>
+    <div class="bar"><i style="width:${(i + 1) * 25}%"></i></div></li>`).join("");
+
+  /* ---------------- plegables (solo en celular) ---------------- */
+  const mobile = matchMedia("(max-width: 760px)");
+  const syncFolds = () => {
+    // en computadora todo queda abierto y los encabezados no funcionan como botones
+    $$(".fold-head, .m-toggle").forEach(b => {
+      if (mobile.matches) {
+        b.removeAttribute("tabindex");
+        b.setAttribute("aria-expanded", b.closest(".fold, .case")?.classList.contains("open") ? "true" : "false");
+      } else {
+        b.setAttribute("tabindex", "-1");
+        b.removeAttribute("aria-expanded");
+      }
+    });
+  };
+  $$(".fold-head").forEach(b => b.addEventListener("click", () => {
+    if (!mobile.matches) return;
+    const f = b.closest(".fold"), open = !f.classList.contains("open");
+    f.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", open);
+  }));
+  const caseSec = $("#caso"), caseBtn = $("#caseToggle");
+  caseBtn.addEventListener("click", () => {
+    const open = !caseSec.classList.contains("open");
+    caseSec.classList.toggle("open", open);
+    caseBtn.setAttribute("aria-expanded", open);
+    $(".lbl", caseBtn).textContent = open ? "Cerrar el caso" : "Ver el caso";
+    if (!open) caseSec.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  });
+  mobile.addEventListener("change", syncFolds);
+  syncFolds();
 
   /* ---------------- logotipos (carrusel) ---------------- */
   const track = $("#logoTrack"), ldots = $("#logoDots");

@@ -53,3 +53,18 @@ En `index.html`, los archivos CSS y JS llevan `?v=...`. Cambiá ese número cada
 - `robots.txt` permite buscadores y asistentes de IA, y apunta al `sitemap.xml`.
 - `llms.txt` resume el estudio en texto simple para asistentes de IA. Actualizalo cuando sumes trabajos o servicios.
 - Al publicar cambios grandes, actualizá `lastmod` en `sitemap.xml`.
+
+## Versión en portugués (ousia.lat/pt/)
+
+- `index.html` (español) es la página que se edita.
+- Después de cualquier cambio, correr desde la carpeta del proyecto:
+
+  ```bash
+  python3 tools/idiomas.py
+  ```
+
+  Ese script regenera `pt/index.html`, la cabecera para buscadores de las dos versiones (título, descripción, datos estructurados, verificación de Google Search Console), las preguntas frecuentes, `sitemap.xml` y `llms.txt`.
+- Si cambiás un texto de `index.html`, agregá su traducción en la lista `TEXTOS` de `tools/idiomas.py`. Si te olvidás, el script avisa qué texto no encontró y no escribe nada.
+- Textos que arma el JavaScript: en `js/main.js`, con la forma `tx("español", "português")`.
+- Trabajos, colecciones, logos y opiniones: en `js/proyectos.js`, campo `pt` de cada uno. Si un trabajo nuevo no tiene `pt`, en la versión portuguesa aparece en español.
+- Ubicaciones: Ciudad de la Costa (Canelones) y Artigas. Se editan en `tools/idiomas.py` (`DIRECCIONES`, `ZONAS` y los textos de cada idioma).

@@ -3,21 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO:INICIO · lo escribe tools/idiomas.py, no editar a mano -->
 <title>Ousia · Diseño gráfico y branding en Uruguay | Alexander Silveira</title>
-<meta name="claude:search" content="Portafolio de diseño gráfico del estudio Ousia: identidad de marca, ilustración, indumentaria, editorial, señalética y publicidad, organizado en colecciones por marca que se despliegan. Incluye pantalla de carga animada, visor de imágenes, carrusel de logotipos, opiniones de clientes y escenas en 3D con luces. Estética en negro, violeta, verde y gris con un pulpo como mascota.">
-<meta name="description" content="Diseño gráfico y branding en Ciudad de la Costa para todo Uruguay. Alexander Silveira crea logotipos, identidad de marca, diseño editorial y comunicación visual.">
+<meta name="claude:search" content="Portafolio de diseño gráfico del estudio Ousia: identidad de marca, ilustración, indumentaria, editorial, señalética y publicidad, organizado en colecciones por marca que se despliegan. Incluye pantalla de carga animada, visor de imágenes, carrusel de logotipos, opiniones de clientes y escenas en 3D con luces. Estética en negro, violeta, verde y gris con un pulpo como mascota. Disponible en español y portugués.">
+<meta name="description" content="Diseño gráfico y branding en Ciudad de la Costa y Artigas, para todo Uruguay y Brasil. Alexander Silveira crea logotipos, identidad de marca y comunicación visual.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Alexander Silveira">
-<meta name="geo.region" content="UY-CA">
-<meta name="geo.placename" content="Ciudad de la Costa, Canelones, Uruguay">
+<meta name="google-site-verification" content="ewkQBEtqdVnZIGNc73QBjNN-OPn44yYFhSl9Qy3Ofc8">
+<meta name="geo.region" content="UY">
+<meta name="geo.placename" content="Ciudad de la Costa (Canelones) y Artigas, Uruguay">
 <link rel="alternate" type="text/plain" href="https://ousia.lat/llms.txt" title="Resumen para asistentes de IA">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="canonical" href="https://ousia.lat/">
+<link rel="alternate" hreflang="es" href="https://ousia.lat/">
+<link rel="alternate" hreflang="pt" href="https://ousia.lat/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ousia.lat/">
 
 <!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ousia">
 <meta property="og:locale" content="es_UY">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://ousia.lat/">
 <meta property="og:title" content="Ousia · Diseño gráfico y branding en Uruguay">
 <meta property="og:description" content="Alexander Silveira · Branding, rebranding, diseño editorial y comunicación visual. No es solo diseño, es esencia.">
@@ -43,10 +49,28 @@
    "url": "https://ousia.lat/",
    "name": "Ousia",
    "alternateName": "Ousia Design",
-   "inLanguage": "es-UY",
+   "inLanguage": [
+    "es-UY",
+    "pt-BR"
+   ],
    "publisher": {
     "@id": "https://ousia.lat/#estudio"
    }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://ousia.lat/#pagina",
+   "url": "https://ousia.lat/",
+   "name": "Ousia · Diseño gráfico y branding en Uruguay | Alexander Silveira",
+   "description": "Diseño gráfico y branding en Ciudad de la Costa y Artigas, para todo Uruguay y Brasil. Alexander Silveira crea logotipos, identidad de marca y comunicación visual.",
+   "inLanguage": "es-UY",
+   "isPartOf": {
+    "@id": "https://ousia.lat/#web"
+   },
+   "about": {
+    "@id": "https://ousia.lat/#estudio"
+   },
+   "primaryImageOfPage": "https://ousia.lat/og-ousia.jpg"
   },
   {
    "@type": [
@@ -56,21 +80,43 @@
    "@id": "https://ousia.lat/#estudio",
    "name": "Ousia",
    "alternateName": "Ousia Design",
-   "description": "Estudio de diseño gráfico y branding de Alexander Silveira. Identidad de marca, rebranding, diseño editorial y comunicación visual para emprendedores, empresas y comercios de todo Uruguay.",
+   "description": "Estudio de diseño gráfico y branding de Alexander Silveira, con base en Ciudad de la Costa (Canelones) y Artigas, Uruguay. Identidad de marca, rebranding, diseño editorial y comunicación visual para emprendedores, empresas y comercios de todo Uruguay, la frontera y Brasil.",
    "slogan": "No es solo diseño. Es esencia.",
    "url": "https://ousia.lat/",
    "logo": "https://ousia.lat/assets/img/brand/icon-512.png",
    "image": "https://ousia.lat/og-ousia.jpg",
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Ciudad de la Costa",
-    "addressRegion": "Canelones",
-    "addressCountry": "UY"
-   },
-   "areaServed": {
-    "@type": "Country",
-    "name": "Uruguay"
-   },
+   "address": [
+    {
+     "@type": "PostalAddress",
+     "addressLocality": "Ciudad de la Costa",
+     "addressRegion": "Canelones",
+     "addressCountry": "UY"
+    },
+    {
+     "@type": "PostalAddress",
+     "addressLocality": "Artigas",
+     "addressRegion": "Artigas",
+     "addressCountry": "UY"
+    }
+   ],
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Uruguay"
+    },
+    {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    {
+     "@type": "State",
+     "name": "Rio Grande do Sul"
+    }
+   ],
+   "availableLanguage": [
+    "es",
+    "pt"
+   ],
    "founder": {
     "@id": "https://ousia.lat/#alexander"
    },
@@ -99,10 +145,20 @@
        "@type": "Service",
        "name": "Identidad de marca",
        "description": "Logotipo, isotipo, paleta, tipografías y manual de uso.",
-       "areaServed": {
-        "@type": "Country",
-        "name": "Uruguay"
-       }
+       "areaServed": [
+        {
+         "@type": "Country",
+         "name": "Uruguay"
+        },
+        {
+         "@type": "Country",
+         "name": "Brasil"
+        },
+        {
+         "@type": "State",
+         "name": "Rio Grande do Sul"
+        }
+       ]
       }
      },
      {
@@ -111,10 +167,20 @@
        "@type": "Service",
        "name": "Rebranding",
        "description": "Renovación de la identidad visual de marcas existentes.",
-       "areaServed": {
-        "@type": "Country",
-        "name": "Uruguay"
-       }
+       "areaServed": [
+        {
+         "@type": "Country",
+         "name": "Uruguay"
+        },
+        {
+         "@type": "Country",
+         "name": "Brasil"
+        },
+        {
+         "@type": "State",
+         "name": "Rio Grande do Sul"
+        }
+       ]
       }
      },
      {
@@ -123,10 +189,20 @@
        "@type": "Service",
        "name": "Ilustración y personajes",
        "description": "Mascotas, familias de ilustraciones y patrones.",
-       "areaServed": {
-        "@type": "Country",
-        "name": "Uruguay"
-       }
+       "areaServed": [
+        {
+         "@type": "Country",
+         "name": "Uruguay"
+        },
+        {
+         "@type": "Country",
+         "name": "Brasil"
+        },
+        {
+         "@type": "State",
+         "name": "Rio Grande do Sul"
+        }
+       ]
       }
      },
      {
@@ -135,10 +211,20 @@
        "@type": "Service",
        "name": "Indumentaria",
        "description": "Colecciones, fichas técnicas, estampas y etiquetas.",
-       "areaServed": {
-        "@type": "Country",
-        "name": "Uruguay"
-       }
+       "areaServed": [
+        {
+         "@type": "Country",
+         "name": "Uruguay"
+        },
+        {
+         "@type": "Country",
+         "name": "Brasil"
+        },
+        {
+         "@type": "State",
+         "name": "Rio Grande do Sul"
+        }
+       ]
       }
      },
      {
@@ -147,10 +233,20 @@
        "@type": "Service",
        "name": "Packaging y producto",
        "description": "Envases, patrones de packaging, merch y exhibidores.",
-       "areaServed": {
-        "@type": "Country",
-        "name": "Uruguay"
-       }
+       "areaServed": [
+        {
+         "@type": "Country",
+         "name": "Uruguay"
+        },
+        {
+         "@type": "Country",
+         "name": "Brasil"
+        },
+        {
+         "@type": "State",
+         "name": "Rio Grande do Sul"
+        }
+       ]
       }
      },
      {
@@ -159,10 +255,20 @@
        "@type": "Service",
        "name": "Diseño editorial",
        "description": "Revistas, catálogos y piezas impresas.",
-       "areaServed": {
-        "@type": "Country",
-        "name": "Uruguay"
-       }
+       "areaServed": [
+        {
+         "@type": "Country",
+         "name": "Uruguay"
+        },
+        {
+         "@type": "Country",
+         "name": "Brasil"
+        },
+        {
+         "@type": "State",
+         "name": "Rio Grande do Sul"
+        }
+       ]
       }
      },
      {
@@ -171,10 +277,20 @@
        "@type": "Service",
        "name": "Señalética y espacios",
        "description": "Pictogramas, señales, fachadas y ploteo vehicular.",
-       "areaServed": {
-        "@type": "Country",
-        "name": "Uruguay"
-       }
+       "areaServed": [
+        {
+         "@type": "Country",
+         "name": "Uruguay"
+        },
+        {
+         "@type": "Country",
+         "name": "Brasil"
+        },
+        {
+         "@type": "State",
+         "name": "Rio Grande do Sul"
+        }
+       ]
       }
      },
      {
@@ -183,10 +299,20 @@
        "@type": "Service",
        "name": "Comunicación visual",
        "description": "Cartelería, publicidad y piezas para redes sociales.",
-       "areaServed": {
-        "@type": "Country",
-        "name": "Uruguay"
-       }
+       "areaServed": [
+        {
+         "@type": "Country",
+         "name": "Uruguay"
+        },
+        {
+         "@type": "Country",
+         "name": "Brasil"
+        },
+        {
+         "@type": "State",
+         "name": "Rio Grande do Sul"
+        }
+       ]
       }
      }
     ]
@@ -197,17 +323,29 @@
    "@id": "https://ousia.lat/#alexander",
    "name": "Alexander Silveira",
    "jobTitle": "Diseñador gráfico",
-   "description": "Técnico en Comunicación Visual y diseñador gráfico en Uruguay, creador del estudio Ousia.",
+   "description": "Técnico en Comunicación Visual y diseñador gráfico en Uruguay, entre Ciudad de la Costa y Artigas, creador del estudio Ousia.",
    "image": "https://ousia.lat/assets/img/brand/alexander.webp",
    "worksFor": {
     "@id": "https://ousia.lat/#estudio"
    },
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Ciudad de la Costa",
-    "addressRegion": "Canelones",
-    "addressCountry": "UY"
-   },
+   "address": [
+    {
+     "@type": "PostalAddress",
+     "addressLocality": "Ciudad de la Costa",
+     "addressRegion": "Canelones",
+     "addressCountry": "UY"
+    },
+    {
+     "@type": "PostalAddress",
+     "addressLocality": "Artigas",
+     "addressRegion": "Artigas",
+     "addressCountry": "UY"
+    }
+   ],
+   "knowsLanguage": [
+    "es",
+    "pt"
+   ],
    "sameAs": [
     "https://www.instagram.com/alexandersilveiraq/"
    ]
@@ -215,6 +353,7 @@
   {
    "@type": "FAQPage",
    "@id": "https://ousia.lat/#preguntas",
+   "inLanguage": "es-UY",
    "mainEntity": [
     {
      "@type": "Question",
@@ -226,10 +365,10 @@
     },
     {
      "@type": "Question",
-     "name": "¿Dónde está Ousia? ¿Trabaja en todo Uruguay?",
+     "name": "¿Dónde está Ousia? ¿Trabaja en todo Uruguay y en Brasil?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ousia está en Ciudad de la Costa, Canelones, y trabaja con emprendedores, empresas y comercios de todo Uruguay."
+      "text": "Ousia está en dos lugares de Uruguay: Ciudad de la Costa (Canelones) y Artigas, en la frontera con Quaraí (Brasil). Trabaja con emprendedores, empresas y comercios de todo Uruguay, de la región fronteriza y de Brasil, en español y en portugués."
      }
     },
     {
@@ -261,6 +400,7 @@
  ]
 }
 </script>
+<!-- SEO:FIN -->
 
 <!-- Íconos -->
 <link rel="icon" type="image/png" sizes="48x48" href="assets/img/brand/favicon-48.png">
@@ -269,7 +409,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;700&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612202113">
+<link rel="stylesheet" href="css/styles.css?v=202612202122">
 </head>
 <body class="is-loading">
 
@@ -296,7 +436,10 @@
     <a href="#servicios">Servicios</a>
     <a href="#contacto" class="nav-cta">Contacto</a>
   </nav>
-  <button id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  <div class="nav-end">
+    <nav class="lang" aria-label="Idioma / Idioma"><a href="./" hreflang="es" lang="es" title="Español" aria-current="page">ES</a><a href="pt/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a></nav>
+    <button id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
 </header>
 
 <main>
@@ -361,7 +504,7 @@
         </figure>
         <div class="me-txt">
           <span class="me-name">Sobre mí</span>
-          <p>Soy <strong>Alexander Silveira</strong>, técnico en Comunicación Visual y diseñador gráfico en Uruguay. Combino análisis estratégico, narrativa visual moderna y experimentación técnica para dar vida a proyectos de <em>branding, rebranding, diseño editorial y comunicación visual</em> de alto impacto.</p>
+          <p>Soy <strong>Alexander Silveira</strong>, técnico en Comunicación Visual y diseñador gráfico en Uruguay, entre Ciudad de la Costa y Artigas, en la frontera con Brasil. Combino análisis estratégico, narrativa visual moderna y experimentación técnica para dar vida a proyectos de <em>branding, rebranding, diseño editorial y comunicación visual</em> de alto impacto.</p>
         </div>
       </div>
       <div class="mv">
@@ -516,10 +659,11 @@
 
 <!-- ============ PREGUNTAS FRECUENTES ============ -->
 <section id="preguntas" class="faq" aria-labelledby="faqTitle">
+<!-- FAQ:INICIO · lo escribe tools/idiomas.py, no editar a mano -->
   <div class="wrap faq-grid">
     <div class="faq-head">
       <h2 id="faqTitle">Preguntas frecuentes</h2>
-      <p>Diseño gráfico y branding desde Ciudad de la Costa para todo Uruguay.</p>
+      <p>Diseño gráfico y branding desde Ciudad de la Costa y Artigas para todo Uruguay y Brasil.</p>
     </div>
     <div class="faq-list">
       <details class="faq-item">
@@ -527,8 +671,8 @@
         <p>Ousia es el estudio de diseño gráfico de Alexander Silveira, técnico en Comunicación Visual y diseñador gráfico. Crea identidades de marca (logotipo, isotipo, paleta de colores, tipografías y manual de marca), rebranding, ilustración y personajes, diseño editorial, packaging, indumentaria, señalética y comunicación visual.</p>
       </details>
       <details class="faq-item">
-        <summary><h3>¿Dónde está Ousia? ¿Trabaja en todo Uruguay?</h3><span class="chev" aria-hidden="true"></span></summary>
-        <p>Ousia está en Ciudad de la Costa, Canelones, y trabaja con emprendedores, empresas y comercios de todo Uruguay.</p>
+        <summary><h3>¿Dónde está Ousia? ¿Trabaja en todo Uruguay y en Brasil?</h3><span class="chev" aria-hidden="true"></span></summary>
+        <p>Ousia está en dos lugares de Uruguay: Ciudad de la Costa (Canelones) y Artigas, en la frontera con Quaraí (Brasil). Trabaja con emprendedores, empresas y comercios de todo Uruguay, de la región fronteriza y de Brasil, en español y en portugués.</p>
       </details>
       <details class="faq-item">
         <summary><h3>¿Qué incluye un proyecto de identidad de marca?</h3><span class="chev" aria-hidden="true"></span></summary>
@@ -544,6 +688,7 @@
       </details>
     </div>
   </div>
+<!-- FAQ:FIN -->
 </section>
 
 <!-- ============ CONTACTO ============ -->
@@ -576,7 +721,7 @@
   <div class="wrap foot-grid">
     <img src="assets/img/brand/logo-ousia.png" alt="Ousia" class="foot-logo">
     <p>Alexander Silveira · Diseño gráfico e indumentaria</p>
-    <p class="foot-small">Ciudad de la Costa, Canelones · Diseño gráfico y branding para todo Uruguay</p>
+    <p class="foot-small">Ciudad de la Costa (Canelones) y Artigas · Diseño gráfico y branding para todo Uruguay y Brasil</p>
     <p class="foot-small">Este manual es solo el comienzo. Gracias por formar parte.</p>
     <p class="credit">Desarrollado por <a href="https://erdevs.com" target="_blank" rel="noopener">erdevs.com</a></p>
   </div>
@@ -605,7 +750,7 @@
 
 <div class="cursor-glow" id="glow" aria-hidden="true"></div>
 
-<script src="js/proyectos.js?v=202612202113"></script>
-<script src="js/main.js?v=202612202113"></script>
+<script src="js/proyectos.js?v=202612202122"></script>
+<script src="js/main.js?v=202612202122"></script>
 </body>
 </html>

@@ -8,6 +8,9 @@
   const LOGOS = window.LOGOS || [];
   const OPIN = window.OPINIONES || [];
   const CFG = window.OUSIA_CONFIG || {};
+  // idioma de la página: <html lang="pt-BR"> usa los textos en portugués
+  const PT = document.documentElement.lang.startsWith("pt");
+  const tx = (es, pt) => (PT ? pt : es);
 
   /* ---------------- íconos (trazos simples) ---------------- */
   const ICON = {
@@ -94,10 +97,10 @@
 
   /* ---------------- valores ---------------- */
   const VALORES = [
-    { i: "eye", t: "Sensibilidad", d: "Observar lo invisible: lo sutil, lo esencial." },
-    { i: "finger", t: "Autenticidad", d: "Crear marcas fieles a su identidad." },
-    { i: "target", t: "Funcionalidad", d: "Diseñar para que las marcas impacten." },
-    { i: "rocket", t: "Transformación", d: "El diseño como herramienta de cambio y conexión." }
+    { i: "eye", t: tx("Sensibilidad", "Sensibilidade"), d: tx("Observar lo invisible: lo sutil, lo esencial.", "Observar o invisível: o sutil, o essencial.") },
+    { i: "finger", t: tx("Autenticidad", "Autenticidade"), d: tx("Crear marcas fieles a su identidad.", "Criar marcas fiéis à sua identidade.") },
+    { i: "target", t: tx("Funcionalidad", "Funcionalidade"), d: tx("Diseñar para que las marcas impacten.", "Projetar para que as marcas causem impacto.") },
+    { i: "rocket", t: tx("Transformación", "Transformação"), d: tx("El diseño como herramienta de cambio y conexión.", "O design como ferramenta de mudança e conexão.") }
   ];
   $("#values").innerHTML = VALORES.map(v => `
     <div class="val reveal"><div class="vi">${svg(v.i)}</div><h3>${v.t}</h3><p>${v.d}</p></div>`).join("");
@@ -107,12 +110,12 @@
   const colsBox = $("#colecciones");
   const cardHTML = (p, i, big) => `
       <button class="card${big ? " big" : ""}" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i, 8) * 60}ms" aria-label="Ver ${esc(p.titulo)}">
-        <div class="thumb"><img src="${esc(p.portada)}" alt="" loading="lazy"><span class="count">${p.imagenes.length} ${p.imagenes.length === 1 ? "imagen" : "imágenes"}</span></div>
+        <div class="thumb"><img src="${esc(p.portada)}" alt="" loading="lazy"><span class="count">${p.imagenes.length} ${p.imagenes.length === 1 ? tx("imagen", "imagem") : tx("imágenes", "imagens")}</span></div>
         <div class="meta"><span class="tag">${esc(p.categoria)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p></div>
         <span class="glare"></span>
       </button>`;
   const pageHTML = (p, j) => `
-      <button class="page-thumb" data-id="${esc(p.id)}" data-i="${j}" style="animation-delay:${Math.min(j, 10) * 50}ms" aria-label="Ver lámina ${j + 1} de ${esc(p.titulo)}">
+      <button class="page-thumb" data-id="${esc(p.id)}" data-i="${j}" style="animation-delay:${Math.min(j, 10) * 50}ms" aria-label="${tx("Ver lámina", "Ver lâmina")} ${j + 1} de ${esc(p.titulo)}">
         <img src="${esc(p.imagenes[j])}" alt="" loading="lazy"><span>${String(j + 1).padStart(2, "0")}</span>
       </button>`;
   const tilt = el => {
@@ -135,20 +138,20 @@
     return `
     <article class="col col-${esc(c.tema || "ousia")}" data-col="${esc(c.id)}">
       <div class="col-head">
-        <div class="col-cover"><img src="${esc(c.portada)}" alt="Portada de ${esc(c.titulo)}" loading="lazy"></div>
+        <div class="col-cover"><img src="${esc(c.portada)}" alt="${tx("Portada de", "Capa de")} ${esc(c.titulo)}" loading="lazy"></div>
         <div class="col-txt">
           <span class="col-sub">${esc(c.subtitulo || "")}</span>
           <h3>${esc(c.titulo)}</h3>
           <p>${esc(c.descripcion || "")}</p>
           ${single ? "" : `<ul class="col-cats">${cats.map(k => `<li>${esc(k)}</li>`).join("")}</ul>`}
           <button class="btn col-toggle" aria-expanded="false" aria-controls="body-${esc(c.id)}">
-            <span class="lbl">${single ? `Ver las ${n} láminas` : `Ver los ${n} trabajos`}</span><span class="chev" aria-hidden="true"></span>
+            <span class="lbl">${single ? tx(`Ver las ${n} láminas`, `Ver as ${n} lâminas`) : tx(`Ver los ${n} trabajos`, `Ver os ${n} trabalhos`)}</span><span class="chev" aria-hidden="true"></span>
           </button>
         </div>
       </div>
       <div class="col-body" id="body-${esc(c.id)}" hidden>
         <div class="col-inner">
-          ${!single && cats.length > 2 ? `<div class="filters" role="tablist" aria-label="Filtrar ${esc(c.titulo)} por categoría">${["Todos", ...cats].map((k, i) => `<button class="chip" role="tab" aria-selected="${i === 0}" data-cat="${esc(k)}">${esc(k)}<b>${k === "Todos" ? list.length : list.filter(p => p.categoria === k).length}</b></button>`).join("")}</div>` : ""}
+          ${!single && cats.length > 2 ? `<div class="filters" role="tablist" aria-label="Filtrar ${esc(c.titulo)} ${tx("por categoría", "por categoria")}">${["Todos", ...cats].map((k, i) => `<button class="chip" role="tab" aria-selected="${i === 0}" data-cat="${esc(k)}">${esc(k)}<b>${k === "Todos" ? list.length : list.filter(p => p.categoria === k).length}</b></button>`).join("")}</div>` : ""}
           <div class="${single ? "pages" : "grid"}"></div>
         </div>
       </div>
@@ -186,7 +189,7 @@
       if (open && !rendered) render();
       btn.setAttribute("aria-expanded", open);
       col.classList.toggle("open", open);
-      lbl.textContent = open ? "Cerrar colección" : closedLabel;
+      lbl.textContent = open ? tx("Cerrar colección", "Fechar coleção") : closedLabel;
       if (open) {
         body.hidden = false;
         requestAnimationFrame(() => body.classList.add("show"));
@@ -207,7 +210,7 @@
     lbImg.style.opacity = 0;
     lbImg.onload = () => { lbImg.style.transition = "opacity .3s"; lbImg.style.opacity = 1; };
     lbImg.src = proj.imagenes[idx];
-    lbImg.alt = `${proj.titulo}, imagen ${idx + 1} de ${proj.imagenes.length}`;
+    lbImg.alt = `${proj.titulo}, ${tx("imagen", "imagem")} ${idx + 1} de ${proj.imagenes.length}`;
     $$("button", thumbs).forEach((b, j) => b.setAttribute("aria-current", j === idx));
     const multi = proj.imagenes.length > 1;
     $("#lbPrev").hidden = $("#lbNext").hidden = !multi;
@@ -218,7 +221,7 @@
     $("#lbCat").textContent = proj.categoria + (proj.anio ? " · " + proj.anio : "");
     $("#lbTitle").textContent = proj.titulo;
     $("#lbText").textContent = proj.resumen;
-    thumbs.innerHTML = proj.imagenes.map((src, j) => `<button style="background-image:url('${esc(src)}')" aria-label="Imagen ${j + 1}"></button>`).join("");
+    thumbs.innerHTML = proj.imagenes.map((src, j) => `<button style="background-image:url('${esc(src)}')" aria-label="${tx("Imagen", "Imagem")} ${j + 1}"></button>`).join("");
     thumbs.hidden = proj.imagenes.length < 2;
     $$("button", thumbs).forEach((b, j) => b.addEventListener("click", () => show(j)));
     lb.hidden = false;
@@ -238,20 +241,20 @@
     if (e.key === "ArrowLeft") show(idx - 1);
     if (e.key === "ArrowRight") show(idx + 1);
   });
-  let tx = null;
-  lbImg.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  let touchX = null;
+  lbImg.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
   lbImg.addEventListener("touchend", e => {
-    if (tx === null) return;
-    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX; touchX = null;
     if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
   });
 
   /* ---------------- paleta ---------------- */
   const COLORES = [
-    { n: "Gris", hex: "#DADADA", rgb: "218 · 218 · 218", cmyk: "17 · 13 · 12 · 0", fg: "#141216" },
+    { n: tx("Gris", "Cinza"), hex: "#DADADA", rgb: "218 · 218 · 218", cmyk: "17 · 13 · 12 · 0", fg: "#141216" },
     { n: "Violeta", hex: "#9B00FF", rgb: "155 · 0 · 255", cmyk: "74 · 81 · 0 · 0", fg: "#fff", bg: "linear-gradient(160deg,#7b5ad6,#5b3fa6)" },
     { n: "Verde", hex: "#38FF00", rgb: "56 · 255 · 0", cmyk: "62 · 0 · 100 · 0", fg: "#0a0a0b", bg: "linear-gradient(160deg,#7ce14a,#62c332)" },
-    { n: "Negro", hex: "#000000", rgb: "0 · 0 · 0", cmyk: "91 · 79 · 62 · 97", fg: "#fff", bg: "linear-gradient(160deg,#2a2830,#050505)" }
+    { n: tx("Negro", "Preto"), hex: "#000000", rgb: "0 · 0 · 0", cmyk: "91 · 79 · 62 · 97", fg: "#fff", bg: "linear-gradient(160deg,#2a2830,#050505)" }
   ];
   const sw = $("#swatches");
   sw.innerHTML = COLORES.map(c => `
@@ -291,12 +294,12 @@
 
   /* ---------------- servicios ---------------- */
   const SERV = [
-    { i: "spiral", t: "Identidad de marca", d: "Logotipo, isotipo, paleta, tipografías y manual de uso.", k: "" },
-    { i: "pen", t: "Ilustración y personajes", d: "Mascotas, familias de ilustraciones y patrones.", k: "g" },
-    { i: "shirt", t: "Indumentaria", d: "Colecciones, fichas técnicas, estampas y etiquetas.", k: "k" },
-    { i: "box", t: "Packaging y producto", d: "Envases, patrones de packaging, merch y exhibidores.", k: "g" },
-    { i: "book", t: "Diseño editorial", d: "Revistas, catálogos y piezas impresas.", k: "k" },
-    { i: "sign", t: "Señalética y espacios", d: "Pictogramas, señales, fachadas y ploteo vehicular.", k: "" }
+    { i: "spiral", t: tx("Identidad de marca", "Identidade de marca"), d: tx("Logotipo, isotipo, paleta, tipografías y manual de uso.", "Logotipo, símbolo, paleta, tipografias e manual de uso."), k: "" },
+    { i: "pen", t: tx("Ilustración y personajes", "Ilustração e personagens"), d: tx("Mascotas, familias de ilustraciones y patrones.", "Mascotes, famílias de ilustrações e padrões."), k: "g" },
+    { i: "shirt", t: tx("Indumentaria", "Vestuário"), d: tx("Colecciones, fichas técnicas, estampas y etiquetas.", "Coleções, fichas técnicas, estampas e etiquetas."), k: "k" },
+    { i: "box", t: tx("Packaging y producto", "Embalagens e produto"), d: tx("Envases, patrones de packaging, merch y exhibidores.", "Embalagens, padrões de embalagem, brindes e expositores."), k: "g" },
+    { i: "book", t: tx("Diseño editorial", "Design editorial"), d: tx("Revistas, catálogos y piezas impresas.", "Revistas, catálogos e peças impressas."), k: "k" },
+    { i: "sign", t: tx("Señalética y espacios", "Sinalização e espaços"), d: tx("Pictogramas, señales, fachadas y ploteo vehicular.", "Pictogramas, placas, fachadas e envelopamento de veículos."), k: "" }
   ];
   $("#boxes").innerHTML = SERV.map((s, i) => `
     <div class="box3d ${s.k} reveal fold">
@@ -309,10 +312,10 @@
     </div>`).join("");
 
   const PASOS = [
-    { t: "Investigar", d: "Entender el propósito, el contexto y la competencia de la marca." },
-    { t: "Conceptualizar", d: "Moodboard, brief y personalidad: encontrar la esencia." },
-    { t: "Diseñar", d: "Logotipo, color, tipografía, personaje y patrones." },
-    { t: "Aplicar", d: "Llevar la marca a papelería, producto, espacios y redes." }
+    { t: tx("Investigar", "Pesquisar"), d: tx("Entender el propósito, el contexto y la competencia de la marca.", "Entender o propósito, o contexto e a concorrência da marca.") },
+    { t: tx("Conceptualizar", "Conceituar"), d: tx("Moodboard, brief y personalidad: encontrar la esencia.", "Moodboard, briefing e personalidade: encontrar a essência.") },
+    { t: tx("Diseñar", "Criar"), d: tx("Logotipo, color, tipografía, personaje y patrones.", "Logotipo, cor, tipografia, personagem e padrões.") },
+    { t: tx("Aplicar", "Aplicar"), d: tx("Llevar la marca a papelería, producto, espacios y redes.", "Levar a marca para papelaria, produto, espaços e redes.") }
   ];
   $("#steps").innerHTML = PASOS.map((p, i) => `<li class="fold">
     <button class="fold-head" aria-expanded="false" aria-controls="paso-${i}"><b>${p.t}</b><span class="chev" aria-hidden="true"></span></button>
@@ -344,7 +347,7 @@
     const open = !caseSec.classList.contains("open");
     caseSec.classList.toggle("open", open);
     caseBtn.setAttribute("aria-expanded", open);
-    $(".lbl", caseBtn).textContent = open ? "Cerrar el caso" : "Ver el caso";
+    $(".lbl", caseBtn).textContent = open ? tx("Cerrar el caso", "Fechar o case") : tx("Ver el caso", "Ver o case");
     if (!open) caseSec.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   });
   mobile.addEventListener("change", syncFolds);
@@ -354,7 +357,7 @@
   const track = $("#logoTrack"), ldots = $("#logoDots");
   const logoProj = {
     id: "logotipos", titulo: "Logotipos", categoria: "Logotipos",
-    resumen: "Selección de marcas diseñadas para distintos rubros.",
+    resumen: tx("Selección de marcas diseñadas para distintos rubros.", "Seleção de marcas criadas para diferentes segmentos."),
     imagenes: LOGOS.map(l => l.imagen)
   };
   track.innerHTML = LOGOS.map((l, i) => `
@@ -363,7 +366,7 @@
       <span class="logo-cap"><b>${esc(l.nombre)}</b>${l.nota ? `<small>${esc(l.nota)}</small>` : ""}</span>
     </button>`).join("");
   const slides = $$(".logo-slide", track);
-  ldots.innerHTML = slides.map((_, i) => `<button aria-label="Ir al logo ${i + 1}"></button>`).join("");
+  ldots.innerHTML = slides.map((_, i) => `<button aria-label="${tx("Ir al logo", "Ir para o logo")} ${i + 1}"></button>`).join("");
   const ldotBtns = $$("button", ldots);
   let lIdx = 0, auto = null;
   const lGo = i => {
@@ -398,7 +401,7 @@
   /* ---------------- opiniones (cinta continua) ---------------- */
   const qCard = o => `
     <figure class="q">
-      <span class="q-stars" aria-label="5 estrellas">★★★★★</span>
+      <span class="q-stars" aria-label="${tx("5 estrellas", "5 estrelas")}">★★★★★</span>
       <blockquote>«${esc(o.texto)}»</blockquote>
       <figcaption><span class="ini">${esc(o.nombre.split(" ").map(w => w[0]).join("").slice(0, 2))}</span><span><b>${esc(o.nombre)}</b>${esc(o.rol)}</span></figcaption>
     </figure>`;
@@ -408,8 +411,8 @@
 
   /* ---------------- contacto ---------------- */
   const ch = [];
-  if (CFG.whatsapp) ch.push(`<li><a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener"><i class="wa">${svg("wa")}</i>Escribime por WhatsApp</a></li>`);
-  if (CFG.email) ch.push(`<li><a href="mailto:${esc(CFG.email)}"><i>${svg("mail")}</i>Escribime por correo</a></li>`);
+  if (CFG.whatsapp) ch.push(`<li><a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener"><i class="wa">${svg("wa")}</i>${tx("Escribime por WhatsApp", "Fale comigo pelo WhatsApp")}</a></li>`);
+  if (CFG.email) ch.push(`<li><a href="mailto:${esc(CFG.email)}"><i>${svg("mail")}</i>${tx("Escribime por correo", "Fale comigo por e-mail")}</a></li>`);
   (CFG.instagram || []).forEach(ig => ch.push(`<li><a href="https://instagram.com/${encodeURIComponent(ig.usuario)}" target="_blank" rel="noopener"><i>${svg("ig")}</i>@${esc(ig.usuario)}</a></li>`));
   $("#channels").innerHTML = ch.join("");
 
@@ -417,17 +420,19 @@
     e.preventDefault();
     const f = e.target, note = $("#formNote");
     const via = e.submitter?.value || "wa";
-    if (!f.checkValidity()) { note.textContent = "Completá los tres campos con un correo válido."; f.reportValidity(); return; }
+    if (!f.checkValidity()) { note.textContent = tx("Completá los tres campos con un correo válido.", "Preencha os três campos com um e-mail válido."); f.reportValidity(); return; }
     const nombre = f.nombre.value.trim(), msg = f.mensaje.value.trim(), mail = f.email.value.trim();
-    const texto = `Hola, soy ${nombre} (${mail}).\n\n${msg}`;
+    const texto = `${tx("Hola, soy", "Olá, sou")} ${nombre} (${mail}).\n\n${msg}`;
     if (via === "wa") {
       const url = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(texto)}`;
       const w = window.open(url, "_blank", "noopener");
       if (!w) location.href = url;
-      note.innerHTML = `Se abrió WhatsApp con tu mensaje listo para enviar. Si no se abrió, tocá «Escribime por WhatsApp».`;
+      note.textContent = tx("Se abrió WhatsApp con tu mensaje listo para enviar. Si no se abrió, tocá «Escribime por WhatsApp».",
+        "O WhatsApp abriu com sua mensagem pronta para enviar. Se não abriu, toque em “Fale comigo pelo WhatsApp”.");
     } else {
-      location.href = `mailto:${CFG.email}?subject=${encodeURIComponent("Proyecto con Ousia · " + nombre)}&body=${encodeURIComponent(texto)}`;
-      note.innerHTML = `Se abrió tu programa de correo. Si no se abrió, tocá «Escribime por correo».`;
+      location.href = `mailto:${CFG.email}?subject=${encodeURIComponent(tx("Proyecto con Ousia · ", "Projeto com a Ousia · ") + nombre)}&body=${encodeURIComponent(texto)}`;
+      note.textContent = tx("Se abrió tu programa de correo. Si no se abrió, tocá «Escribime por correo».",
+        "Seu programa de e-mail foi aberto. Se não abriu, toque em “Fale comigo por e-mail”.");
     }
   });
 

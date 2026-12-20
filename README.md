@@ -1,1 +1,30 @@
-# Alexander
+# Ousia · Portafolio de Alexander Silveira
+
+Sitio estático (HTML, CSS y JavaScript sin dependencias) con la identidad visual del manual de marca de Ousia.
+
+## Cómo verlo
+
+Abrí `index.html` en el navegador, o serví la carpeta:
+
+```bash
+python3 -m http.server 8000
+```
+
+## Estructura
+
+- `index.html`: secciones (carga, inicio, sobre mí, proyectos, caso Ousia, servicios, contacto).
+- `css/styles.css`: estilos, paleta y efectos 3D.
+- `js/proyectos.js`: **datos del portafolio y contacto**. Es el único archivo que hay que tocar para sumar trabajos.
+- `js/main.js`: interacción (pantalla de carga, filtros, visor, escena 3D).
+- `assets/img/brand/`: logo, isotipo y Conrado recortados del manual.
+- `assets/img/portfolio/`: láminas y recortes del PDF.
+
+## Agregar un proyecto
+
+1. Copiá las imágenes a `assets/img/portfolio/`.
+2. En `js/proyectos.js`, sumá un objeto al final de `PROYECTOS` (hay un ejemplo comentado).
+3. Si la categoría es nueva, aparece sola como filtro. `destacado: true` hace la tarjeta más grande.
+
+## Contacto
+
+Completá `email` y `whatsapp` en `OUSIA_CONFIG` (arriba de `js/proyectos.js`). Sin correo, el formulario avisa que falta configurarlo.

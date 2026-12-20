@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Silveira · Ousia</title>
+<meta name="claude:search" content="Portafolio de diseño gráfico del estudio Ousia: identidad de marca, ilustración, indumentaria, editorial, señalética y publicidad. Se recorre con una pantalla de carga animada, galería filtrable con visor de imágenes y escenas en 3D con luces. Estética en negro, violeta, verde y gris con un pulpo como mascota.">
+<meta name="description" content="Alexander Silveira, diseñador gráfico. Ousia: no es solo diseño, es esencia.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="assets/img/brand/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ PANTALLA DE CARGA ============ -->
+<div id="loader" aria-live="polite">
+  <div class="ld-glow"></div>
+  <div class="ld-ring">
+    <span class="ld-orbit"></span>
+    <span class="ld-orbit o2"></span>
+    <div class="ld-iso" role="img" aria-label="Isotipo de Ousia"></div>
+  </div>
+  <img class="ld-logo" src="assets/img/brand/logo-ousia.png" alt="Ousia">
+  <div class="ld-bar"><i id="ld-fill"></i></div>
+  <p class="ld-txt"><span id="ld-num">0</span>% · revelando la esencia</p>
+</div>
+
+<!-- ============ NAVEGACIÓN ============ -->
+<header id="nav">
+  <a href="#inicio" class="nav-logo" aria-label="Inicio"><img src="assets/img/brand/logo-ousia.png" alt="Ousia"></a>
+  <nav id="menu">
+    <a href="#sobre">Sobre mí</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#caso">Caso Ousia</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto" class="nav-cta">Contacto</a>
+  </nav>
+  <button id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="inicio" class="hero">
+  <div class="spot" id="spot"></div>
+  <div class="stars"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot"></span> Alexander Silveira · Diseñador gráfico</p>
+      <img class="hero-logo" src="assets/img/brand/logo-ousia.png" alt="Ousia">
+      <h1>No es solo diseño.<br><em>Es esencia.</em></h1>
+      <p class="lead">Diseño marcas con personalidad, basadas en una investigación profunda sobre su propósito y contexto. Identidad, ilustración, indumentaria y todo lo que una marca necesita para existir.</p>
+      <div class="btns">
+        <a href="#proyectos" class="btn btn-green">Ver proyectos</a>
+        <a href="#contacto" class="btn btn-ghost">Hablemos</a>
+      </div>
+    </div>
+
+    <div class="hero-scene" id="scene">
+      <div class="scene-inner" id="sceneInner">
+        <div class="cube" aria-hidden="true">
+          <div class="face f1" style="background-image:url(assets/img/portfolio/papeleria.webp)"></div>
+          <div class="face f2" style="background-image:url(assets/img/portfolio/jeep.webp)"></div>
+          <div class="face f3" style="background-image:url(assets/img/portfolio/remera-modelo.webp)"></div>
+          <div class="face f4" style="background-image:url(assets/img/portfolio/senal-reunion.webp)"></div>
+          <div class="face f5 logo-face"></div>
+          <div class="face f6" style="background-image:url(assets/img/portfolio/galaxia.webp)"></div>
+        </div>
+        <figure class="float-card c1"><img src="assets/img/portfolio/cartel-poster.webp" alt="Póster de la colección El Despegue"></figure>
+        <figure class="float-card c2"><img src="assets/img/portfolio/surf.webp" alt="Tabla de surf con el logo de Ousia"></figure>
+        <figure class="float-card c3"><img src="assets/img/portfolio/revistas.webp" alt="Revista Ousia"></figure>
+        <div class="floor"></div>
+      </div>
+      <img class="hero-conrado" src="assets/img/brand/conrado.png" alt="Conrado, la mascota de Ousia">
+    </div>
+  </div>
+  <a href="#sobre" class="scroll-hint" aria-label="Bajar"><span></span></a>
+</section>
+
+<!-- ============ MARQUESINA ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Identidad de marca</span><i></i><span>Ilustración</span><i></i><span>Indumentaria</span><i></i><span>Packaging</span><i></i><span>Editorial</span><i></i><span>Señalética</span><i></i><span>Publicidad</span><i></i>
+    <span>Identidad de marca</span><i></i><span>Ilustración</span><i></i><span>Indumentaria</span><i></i><span>Packaging</span><i></i><span>Editorial</span><i></i><span>Señalética</span><i></i><span>Publicidad</span><i></i>
+  </div>
+</div>
+
+<!-- ============ SOBRE MÍ ============ -->
+<section id="sobre" class="about">
+  <div class="tentacle-bg" aria-hidden="true"></div>
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <h2>Diseño que comunica,<br>no que decora.</h2>
+      <p>Soy <strong>Alexander Silveira</strong>, diseñador gráfico y creador de <strong>Ousia</strong>, un estudio creativo de diseño gráfico e indumentaria. Ousia es una palabra griega que significa <em>esencia</em>, y es lo que busco en cada marca: entender su propósito antes de dibujar la primera línea.</p>
+      <p>Trabajo con emprendedores, empresas y comercios que quieren crear su marca o darle una identidad propia. Mi objetivo es que el diseño deje de verse como algo decorativo y empiece a usarse como una herramienta para comunicar.</p>
+      <div class="mv">
+        <div><h3>Misión</h3><p>Diseñar marcas con personalidad y ofrecer un servicio de calidad que cumpla los objetivos, metas y expectativas de cada cliente.</p></div>
+        <div><h3>Visión</h3><p>Transformar la forma en que se entiende el diseño gráfico y ser un estudio que crea marcas con identidad propia.</p></div>
+      </div>
+    </div>
+    <div class="values" id="values"></div>
+  </div>
+</section>
+
+<!-- ============ PROYECTOS ============ -->
+<section id="proyectos" class="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Proyectos</h2>
+      <p>Piezas del manual de marca de Ousia y sus aplicaciones. Tocá cualquier tarjeta para ver la galería completa.</p>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoría"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ CASO OUSIA ============ -->
+<section id="caso" class="case">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Caso: el manual de Ousia</h2>
+      <p>Cómo se construyó la identidad, del concepto a la última aplicación.</p>
+    </div>
+  </div>
+  <div class="case-scroller" id="caseScroller" tabindex="0" aria-label="Capítulos del caso">
+    <article class="chap chap-logo">
+      <div class="chap-txt">
+        <span class="chap-n">Logotipo</span>
+        <h3>El océano y el cosmos</h3>
+        <p>Para el logotipo me inspiré en dos cosas: el tentáculo de un pulpo y las espirales del universo, como las galaxias, las nebulosas y las tormentas de Júpiter.</p>
+        <p>La O en espiral representa crecimiento, profundidad y conexión. Las ventosas transmiten sensibilidad y contacto.</p>
+      </div>
+      <div class="chap-art iso-art"><div class="iso-big"></div><div class="iso-big ghost"></div></div>
+    </article>
+
+    <article class="chap chap-color">
+      <div class="chap-txt">
+        <span class="chap-n">Paleta</span>
+        <h3>Tensión armónica</h3>
+        <p>Violeta y verde están en lados opuestos del círculo cromático. El gris rompe esa tensión y deja respirar a los dos. Tocá un color para copiar su valor.</p>
+      </div>
+      <div class="swatches" id="swatches"></div>
+    </article>
+
+    <article class="chap chap-type">
+      <div class="chap-txt">
+        <span class="chap-n">Tipografía</span>
+        <h3>Tres voces</h3>
+        <p>Estrella para el gesto, Monument para la presencia y Calibri para la lectura.</p>
+      </div>
+      <div class="type-specimen">
+        <p class="ts-script">Estrella</p>
+        <p class="ts-wide">Monument</p>
+        <p class="ts-body">Calibri · Aa Bb Cc 0123456789</p>
+      </div>
+    </article>
+
+    <article class="chap chap-conrado">
+      <div class="chap-txt">
+        <span class="chap-n">Personaje</span>
+        <h3>Conrado</h3>
+        <p>No es solo una ilustración: es el alma visible de Ousia. Elegí el pulpo porque es inteligente, estratega y tiene capacidad de adaptación. Se mueve entre lo visible y lo invisible con naturalidad.</p>
+      </div>
+      <div class="id-card" id="idCard">
+        <div class="id-inner">
+          <div class="id-front">
+            <img src="assets/img/brand/conrado.png" alt="">
+            <dl>
+              <dt>Nombre</dt><dd>Conrado</dd>
+              <dt>Rol</dt><dd>Guía de lo invisible</dd>
+              <dt>Habilidad</dt><dd>Revelar la esencia</dd>
+            </dl>
+            <span class="firma">Conrado</span>
+          </div>
+          <div class="id-back">
+            <p>Su mirada refleja actitud, confianza y seguridad.</p>
+            <img src="assets/img/brand/isotipo.png" alt="">
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="chap chap-app">
+      <div class="chap-txt">
+        <span class="chap-n">Aplicaciones</span>
+        <h3>Del papel a la calle</h3>
+        <p>Papelería, fachada, señalética, indumentaria, packaging, editorial, ploteo vehicular, carteles, exhibidores y mockups.</p>
+        <a class="btn btn-green" href="#proyectos">Ver todas</a>
+      </div>
+      <div class="app-stack">
+        <img src="assets/img/portfolio/banners.webp" alt="Banners colgantes de la campaña" loading="lazy">
+        <img src="assets/img/portfolio/cartel-calle.webp" alt="Cartel en la vía pública" loading="lazy">
+        <img src="assets/img/portfolio/jeep.webp" alt="Ploteo vehicular" loading="lazy">
+      </div>
+    </article>
+  </div>
+  <div class="wrap case-nav">
+    <button class="round" id="casePrev" aria-label="Capítulo anterior">←</button>
+    <div class="case-dots" id="caseDots"></div>
+    <button class="round" id="caseNext" aria-label="Capítulo siguiente">→</button>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios" class="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Servicios</h2>
+      <p>Cada caja es una parte de la marca. Juntas, la arman entera.</p>
+    </div>
+    <div class="boxes" id="boxes"></div>
+
+    <div class="process reveal">
+      <h3>Cómo trabajo</h3>
+      <ol id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="contact">
+  <img class="peek" src="assets/img/brand/conrado.png" alt="" aria-hidden="true">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <h2>¿Tu marca necesita destacarse?</h2>
+      <p class="lead">Contame tu idea y busquemos juntos su esencia.</p>
+      <ul class="channels" id="channels"></ul>
+    </div>
+    <form id="form" class="form reveal" novalidate>
+      <label for="f-nombre">Nombre</label>
+      <input id="f-nombre" name="nombre" autocomplete="name" required>
+      <label for="f-email">Correo</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-msg">¿Qué querés crear?</label>
+      <textarea id="f-msg" name="mensaje" rows="4" required></textarea>
+      <button class="btn btn-dark" type="submit">Enviar mensaje</button>
+      <p class="form-note" id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="assets/img/brand/logo-ousia.png" alt="Ousia" class="foot-logo">
+    <p>Alexander Silveira · Diseño gráfico e indumentaria</p>
+    <p class="foot-small">Este manual es solo el comienzo. Gracias por formar parte.</p>
+  </div>
+</footer>
+
+<!-- ============ VISOR ============ -->
+<div id="lightbox" class="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-bg" data-close></div>
+  <div class="lb-box">
+    <button class="lb-close round" data-close aria-label="Cerrar">✕</button>
+    <div class="lb-stage">
+      <button class="lb-arrow round" id="lbPrev" aria-label="Imagen anterior">←</button>
+      <img id="lbImg" alt="">
+      <button class="lb-arrow round" id="lbNext" aria-label="Imagen siguiente">→</button>
+    </div>
+    <div class="lb-info">
+      <div>
+        <span class="tag" id="lbCat"></span>
+        <h3 id="lbTitle"></h3>
+        <p id="lbText"></p>
+      </div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+  </div>
+</div>
+
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
+<script src="js/proyectos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

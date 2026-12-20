@@ -1,0 +1,281 @@
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const PROY = window.PROYECTOS || [];
+  const CFG = window.OUSIA_CONFIG || {};
+
+  /* ---------------- íconos (trazos simples) ---------------- */
+  const ICON = {
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    finger: '<path d="M12 3a7 7 0 0 0-7 7v3"/><path d="M19 10a7 7 0 0 0-3-5.7"/><path d="M12 7a3 3 0 0 0-3 3v5a6 6 0 0 0 1 3"/><path d="M15 10v4a9 9 0 0 1-1 5"/><path d="M12 11v3"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    rocket: '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3a14 14 0 0 1 12-9 14 14 0 0 1-9 12z"/><circle cx="15" cy="9" r="1.5"/>',
+    spiral: '<path d="M12 12a2 2 0 1 1 2-2 4 4 0 0 1-4 6 6 6 0 0 1-6-6 8 8 0 0 1 8-8 9 9 0 0 1 9 9"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    shirt: '<path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/>',
+    box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',
+    book: '<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
+    sign: '<path d="M12 2v20"/><path d="M5 5h12l3 3-3 3H5z"/>',
+    mega: '<path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
+    wa: '<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>'
+  };
+  const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+
+  /* ---------------- pantalla de carga ---------------- */
+  const loader = $("#loader"), fill = $("#ld-fill"), num = $("#ld-num");
+  const imgs = $$("img").filter(i => i.loading !== "lazy");
+  let loaded = 0, shown = 0;
+  const total = imgs.length + 1;
+  const start = performance.now();
+  const tick = () => {
+    const target = Math.min(100, Math.round((loaded / total) * 100));
+    const minTime = Math.min(100, ((performance.now() - start) / 1600) * 100);
+    shown += (Math.min(target, minTime) - shown) * 0.18;
+    const v = Math.round(shown);
+    fill.style.width = v + "%";
+    num.textContent = v;
+    if (v >= 99 && loaded >= total) return finish();
+    requestAnimationFrame(tick);
+  };
+  const finish = () => {
+    fill.style.width = "100%"; num.textContent = 100;
+    setTimeout(() => {
+      loader.classList.add("done");
+      document.body.classList.remove("is-loading");
+      setTimeout(() => loader.remove(), 1100);
+    }, 250);
+  };
+  imgs.forEach(i => {
+    if (i.complete) loaded++;
+    else { i.addEventListener("load", () => loaded++, { once: true }); i.addEventListener("error", () => loaded++, { once: true }); }
+  });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => loaded++);
+  setTimeout(() => { loaded = total; }, 7000); // nunca dejar trabada la carga
+  requestAnimationFrame(tick);
+
+  /* ---------------- navegación ---------------- */
+  const nav = $("#nav"), burger = $("#burger"), menu = $("#menu");
+  burger.addEventListener("click", () => {
+    const open = burger.getAttribute("aria-expanded") !== "true";
+    burger.setAttribute("aria-expanded", open);
+    menu.classList.toggle("open", open);
+  });
+  $$("#menu a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }));
+  let lastY = 0;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    nav.classList.toggle("hide", y > 400 && y > lastY && !menu.classList.contains("open"));
+    lastY = y;
+  }, { passive: true });
+
+  /* ---------------- hero: luz y escena 3D siguen al mouse ---------------- */
+  const hero = $(".hero"), spot = $("#spot"), inner = $("#sceneInner"), glow = $("#glow");
+  if (finePointer && !reduce) {
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      spot.style.setProperty("--sx", x * 100 + "%");
+      spot.style.setProperty("--sy", y * 100 + "%");
+      inner.style.setProperty("--ry", (x - 0.5) * 30 - 10 + "deg");
+      inner.style.setProperty("--rx", (0.5 - y) * 18 + 6 + "deg");
+    });
+    addEventListener("pointermove", e => {
+      glow.style.setProperty("--gx", e.clientX + "px");
+      glow.style.setProperty("--gy", e.clientY + "px");
+    }, { passive: true });
+  }
+
+  /* ---------------- valores ---------------- */
+  const VALORES = [
+    { i: "eye", t: "Sensibilidad", d: "Observar lo invisible: lo sutil, lo esencial." },
+    { i: "finger", t: "Autenticidad", d: "Crear marcas fieles a su identidad." },
+    { i: "target", t: "Funcionalidad", d: "Diseñar para que las marcas impacten." },
+    { i: "rocket", t: "Transformación", d: "El diseño como herramienta de cambio y conexión." }
+  ];
+  $("#values").innerHTML = VALORES.map(v => `
+    <div class="val reveal"><div class="vi">${svg(v.i)}</div><h3>${v.t}</h3><p>${v.d}</p></div>`).join("");
+
+  /* ---------------- proyectos ---------------- */
+  const grid = $("#grid"), filters = $("#filters");
+  const cats = ["Todos", ...new Set(PROY.map(p => p.categoria))];
+  let current = "Todos";
+  const count = c => c === "Todos" ? PROY.length : PROY.filter(p => p.categoria === c).length;
+  filters.innerHTML = cats.map(c => `<button class="chip" role="tab" aria-selected="${c === current}" data-cat="${esc(c)}">${esc(c)}<b>${count(c)}</b></button>`).join("");
+
+  const renderGrid = () => {
+    const list = PROY.filter(p => current === "Todos" || p.categoria === current);
+    grid.innerHTML = list.map((p, i) => `
+      <button class="card${p.destacado && current === "Todos" ? " big" : ""}" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i, 8) * 60}ms" aria-label="Ver ${esc(p.titulo)}">
+        <div class="thumb"><img src="${esc(p.portada)}" alt="" loading="lazy"><span class="count">${p.imagenes.length} ${p.imagenes.length === 1 ? "imagen" : "imágenes"}</span></div>
+        <div class="meta"><span class="tag">${esc(p.categoria)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p></div>
+        <span class="glare"></span>
+      </button>`).join("") + (current === "Todos" ? `
+      <div class="card soon" aria-label="Espacio para el próximo proyecto"><div><div class="plus">+</div><h3>Próximo proyecto</h3><p style="opacity:.7;margin:0">Acá va tu marca.</p></div></div>` : "");
+    bindCards();
+  };
+  const bindCards = () => {
+    $$(".card[data-id]", grid).forEach(card => {
+      card.addEventListener("click", () => openLB(card.dataset.id));
+      if (!finePointer || reduce) return;
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", x * 100 + "%");
+        card.style.setProperty("--my", y * 100 + "%");
+        card.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-6px)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+  };
+  filters.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    current = b.dataset.cat;
+    $$(".chip", filters).forEach(c => c.setAttribute("aria-selected", c === b));
+    renderGrid();
+  });
+  renderGrid();
+  addEventListener("claude:export", e => e.detail?.setRows?.("#grid", PROY.map(p => ({ Proyecto: p.titulo, Categoría: p.categoria, Año: String(p.anio || ""), Descripción: p.resumen }))));
+
+  /* ---------------- visor (lightbox) ---------------- */
+  const lb = $("#lightbox"), lbImg = $("#lbImg"), thumbs = $("#lbThumbs");
+  let proj = null, idx = 0, lastFocus = null;
+  const show = i => {
+    idx = (i + proj.imagenes.length) % proj.imagenes.length;
+    lbImg.style.opacity = 0;
+    lbImg.onload = () => { lbImg.style.transition = "opacity .3s"; lbImg.style.opacity = 1; };
+    lbImg.src = proj.imagenes[idx];
+    lbImg.alt = `${proj.titulo}, imagen ${idx + 1} de ${proj.imagenes.length}`;
+    $$("button", thumbs).forEach((b, j) => b.setAttribute("aria-current", j === idx));
+    const multi = proj.imagenes.length > 1;
+    $("#lbPrev").hidden = $("#lbNext").hidden = !multi;
+  };
+  const openLB = id => {
+    proj = PROY.find(p => p.id === id); if (!proj) return;
+    lastFocus = document.activeElement;
+    $("#lbCat").textContent = proj.categoria + (proj.anio ? " · " + proj.anio : "");
+    $("#lbTitle").textContent = proj.titulo;
+    $("#lbText").textContent = proj.resumen;
+    thumbs.innerHTML = proj.imagenes.map((src, j) => `<button style="background-image:url('${esc(src)}')" aria-label="Imagen ${j + 1}"></button>`).join("");
+    thumbs.hidden = proj.imagenes.length < 2;
+    $$("button", thumbs).forEach((b, j) => b.addEventListener("click", () => show(j)));
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    show(0);
+    $(".lb-close", lb).focus();
+  };
+  const closeLB = () => {
+    lb.hidden = true; document.body.style.overflow = ""; lastFocus?.focus();
+  };
+  lb.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeLB(); });
+  $("#lbPrev").addEventListener("click", () => show(idx - 1));
+  $("#lbNext").addEventListener("click", () => show(idx + 1));
+  addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLB();
+    if (e.key === "ArrowLeft") show(idx - 1);
+    if (e.key === "ArrowRight") show(idx + 1);
+  });
+  let tx = null;
+  lbImg.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  lbImg.addEventListener("touchend", e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+  });
+
+  /* ---------------- paleta ---------------- */
+  const COLORES = [
+    { n: "Gris", hex: "#DADADA", rgb: "218 · 218 · 218", cmyk: "17 · 13 · 12 · 0", fg: "#141216" },
+    { n: "Violeta", hex: "#9B00FF", rgb: "155 · 0 · 255", cmyk: "74 · 81 · 0 · 0", fg: "#fff", bg: "linear-gradient(160deg,#7b5ad6,#5b3fa6)" },
+    { n: "Verde", hex: "#38FF00", rgb: "56 · 255 · 0", cmyk: "62 · 0 · 100 · 0", fg: "#0a0a0b", bg: "linear-gradient(160deg,#7ce14a,#62c332)" },
+    { n: "Negro", hex: "#000000", rgb: "0 · 0 · 0", cmyk: "91 · 79 · 62 · 97", fg: "#fff", bg: "linear-gradient(160deg,#2a2830,#050505)" }
+  ];
+  const sw = $("#swatches");
+  sw.innerHTML = COLORES.map(c => `
+    <button class="sw" style="background:${c.bg || c.hex};color:${c.fg}" data-hex="${c.hex}" aria-label="Copiar ${c.n} ${c.hex}">
+      <b>${c.n}</b>${c.hex}<br>RGB ${c.rgb}<br>CMYK ${c.cmyk}
+    </button>`).join("");
+  sw.addEventListener("click", async e => {
+    const b = e.target.closest(".sw"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.hex); b.classList.add("copied"); setTimeout(() => b.classList.remove("copied"), 1400); } catch (_) {}
+  });
+
+  /* ---------------- ficha de Conrado (toque para girar) ---------------- */
+  const idCard = $("#idCard");
+  idCard.addEventListener("click", () => idCard.classList.toggle("flip"));
+
+  /* ---------------- scroller del caso ---------------- */
+  const sc = $("#caseScroller"), chaps = $$(".chap", sc), dots = $("#caseDots");
+  dots.innerHTML = chaps.map((c, i) => `<button aria-label="Capítulo ${i + 1}: ${esc($(".chap-n", c).textContent)}"></button>`).join("");
+  const dotBtns = $$("button", dots);
+  let active = 0;
+  const go = i => {
+    active = Math.max(0, Math.min(chaps.length - 1, i));
+    const c = chaps[active];
+    sc.scrollTo({ left: c.offsetLeft - (sc.clientWidth - c.clientWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+  };
+  dotBtns.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  $("#casePrev").addEventListener("click", () => go(active - 1));
+  $("#caseNext").addEventListener("click", () => go(active + 1));
+  sc.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(active + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(active - 1); }
+  });
+  const chapObs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { active = chaps.indexOf(en.target); dotBtns.forEach((b, i) => b.setAttribute("aria-current", i === active)); }
+  }), { root: sc, threshold: 0.6 });
+  chaps.forEach(c => chapObs.observe(c));
+
+  /* ---------------- servicios ---------------- */
+  const SERV = [
+    { i: "spiral", t: "Identidad de marca", d: "Logotipo, isotipo, paleta, tipografías y manual de uso.", k: "" },
+    { i: "pen", t: "Ilustración y personajes", d: "Mascotas, familias de ilustraciones y patrones.", k: "g" },
+    { i: "shirt", t: "Indumentaria", d: "Colecciones, fichas técnicas, estampas y etiquetas.", k: "k" },
+    { i: "box", t: "Packaging y producto", d: "Envases, patrones de packaging, merch y exhibidores.", k: "g" },
+    { i: "book", t: "Diseño editorial", d: "Revistas, catálogos y piezas impresas.", k: "k" },
+    { i: "sign", t: "Señalética y espacios", d: "Pictogramas, señales, fachadas y ploteo vehicular.", k: "" }
+  ];
+  $("#boxes").innerHTML = SERV.map(s => `
+    <div class="box3d ${s.k} reveal">
+      <div class="top"></div><div class="side"></div>
+      <div class="front"><div class="bi">${svg(s.i)}</div><h3>${s.t}</h3><p>${s.d}</p></div>
+      <div class="shadow"></div>
+    </div>`).join("");
+
+  const PASOS = [
+    { t: "Investigar", d: "Entender el propósito, el contexto y la competencia de la marca." },
+    { t: "Conceptualizar", d: "Moodboard, brief y personalidad: encontrar la esencia." },
+    { t: "Diseñar", d: "Logotipo, color, tipografía, personaje y patrones." },
+    { t: "Aplicar", d: "Llevar la marca a papelería, producto, espacios y redes." }
+  ];
+  $("#steps").innerHTML = PASOS.map((p, i) => `<li><b>${p.t}</b><span>${p.d}</span><div class="bar"><i style="width:${(i + 1) * 25}%"></i></div></li>`).join("");
+
+  /* ---------------- contacto ---------------- */
+  const ch = [];
+  if (CFG.instagram) ch.push(`<li><a href="https://instagram.com/${encodeURIComponent(CFG.instagram)}" target="_blank" rel="noopener"><i>${svg("ig")}</i>@${esc(CFG.instagram)}</a></li>`);
+  if (CFG.email) ch.push(`<li><a href="mailto:${esc(CFG.email)}"><i>${svg("mail")}</i>${esc(CFG.email)}</a></li>`);
+  if (CFG.whatsapp) ch.push(`<li><a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener"><i>${svg("wa")}</i>WhatsApp</a></li>`);
+  $("#channels").innerHTML = ch.join("");
+
+  $("#form").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, note = $("#formNote");
+    if (!f.checkValidity()) { note.textContent = "Completá los tres campos con un correo válido."; f.reportValidity(); return; }
+    const nombre = f.nombre.value.trim(), msg = f.mensaje.value.trim(), mail = f.email.value.trim();
+    if (!CFG.email) { note.textContent = "Falta configurar el correo de destino en js/proyectos.js. Mientras tanto, escribí por Instagram."; return; }
+    const body = `${msg}\n\n${nombre} · ${mail}`;
+    location.href = `mailto:${CFG.email}?subject=${encodeURIComponent("Proyecto con Ousia · " + nombre)}&body=${encodeURIComponent(body)}`;
+    note.innerHTML = `Se abrió tu programa de correo. Si no se abrió, escribí a <code>${esc(CFG.email)}</code>.`;
+  });
+
+  /* ---------------- aparición al hacer scroll ---------------- */
+  const revObs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
+  }), { threshold: 0.15 });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; revObs.observe(el); });
+}

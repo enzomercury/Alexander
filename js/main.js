@@ -316,8 +316,8 @@
 
   /* ---------------- contacto ---------------- */
   const ch = [];
-  if (CFG.whatsapp) ch.push(`<li><a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener"><i class="wa">${svg("wa")}</i>${esc(CFG.whatsappTexto || "WhatsApp")}</a></li>`);
-  if (CFG.email) ch.push(`<li><a href="mailto:${esc(CFG.email)}"><i>${svg("mail")}</i>${esc(CFG.email)}</a></li>`);
+  if (CFG.whatsapp) ch.push(`<li><a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener"><i class="wa">${svg("wa")}</i>Escribime por WhatsApp</a></li>`);
+  if (CFG.email) ch.push(`<li><a href="mailto:${esc(CFG.email)}"><i>${svg("mail")}</i>Escribime por correo</a></li>`);
   (CFG.instagram || []).forEach(ig => ch.push(`<li><a href="https://instagram.com/${encodeURIComponent(ig.usuario)}" target="_blank" rel="noopener"><i>${svg("ig")}</i>@${esc(ig.usuario)}</a></li>`));
   $("#channels").innerHTML = ch.join("");
 
@@ -332,10 +332,10 @@
       const url = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(texto)}`;
       const w = window.open(url, "_blank", "noopener");
       if (!w) location.href = url;
-      note.innerHTML = `Se abrió WhatsApp con tu mensaje listo para enviar. Si no se abrió, escribí al <b>${esc(CFG.whatsappTexto)}</b>.`;
+      note.innerHTML = `Se abrió WhatsApp con tu mensaje listo para enviar. Si no se abrió, tocá «Escribime por WhatsApp».`;
     } else {
       location.href = `mailto:${CFG.email}?subject=${encodeURIComponent("Proyecto con Ousia · " + nombre)}&body=${encodeURIComponent(texto)}`;
-      note.innerHTML = `Se abrió tu programa de correo. Si no se abrió, escribí a <code>${esc(CFG.email)}</code>.`;
+      note.innerHTML = `Se abrió tu programa de correo. Si no se abrió, tocá «Escribime por correo».`;
     }
   });
 

@@ -38,3 +38,7 @@ Están en `OPINIONES`, al final de `js/proyectos.js`. Son versiones resumidas de
 Correo, WhatsApp e Instagram se configuran en `OUSIA_CONFIG`, arriba de `js/proyectos.js`. El formulario deja elegir entre enviar por WhatsApp (abre el chat con el mensaje armado) o por correo.
 
 Desarrollado por [erdevs.com](https://erdevs.com).
+
+## Al publicar cambios
+
+En `index.html`, los archivos CSS y JS llevan `?v=...`. Cambiá ese número cada vez que publiques para que los navegadores no muestren una versión vieja guardada.

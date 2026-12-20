@@ -10,15 +10,33 @@
    ========================================================= */
 
 window.OUSIA_CONFIG = {
-  // Completá con los datos reales de contacto.
-  email: "",                 // ej.: "hola@tudominio.com"
-  instagram: "ousia_design", // usuario sin @ (tomado del calendario del manual)
-  whatsapp: ""               // ej.: "59899123456" (solo números, con código de país)
+  email: "ousiadesign34@gmail.com",
+  // WhatsApp en formato internacional, solo números (+598 092 705 850 → 59892705850)
+  whatsapp: "59892705850",
+  whatsappTexto: "+598 092 705 850",
+  instagram: [
+    { usuario: "ousia_design", etiqueta: "Ousia" },
+    { usuario: "alexandersilveiraq", etiqueta: "Alexander" }
+  ]
 };
 
 const P = "assets/img/portfolio/";
 
+const L = "assets/img/logos/";
+const RO = "assets/img/roman/";
+
 window.PROYECTOS = [
+  {
+    id: "roman-odontologia",
+    titulo: "Román Odontología",
+    categoria: "Branding",
+    anio: 2026,
+    destacado: true,
+    portada: RO + "roman-01.webp",
+    resumen:
+      "Manual de identidad visual para una clínica odontológica. Un símbolo que une nombre y especialidad: la R de Román construida dentro de la pieza dental y una órbita que sugiere movimiento, protección y cuidado. Paleta menta y verde profundo, tipografía Montserrat, papelería y redes sociales.",
+    imagenes: [1,2,3,4,5,6,7,8,9,10].map(n => RO + "roman-" + String(n).padStart(2, "0") + ".webp")
+  },
   {
     id: "identidad-ousia",
     titulo: "Identidad Ousia",
@@ -165,4 +183,30 @@ window.PROYECTOS = [
     imagenes: [P + "mi-portada.webp", P + "detalle-1.webp"]
   }
   */
+];
+
+/* =========================================================
+   LOGOTIPOS — carrusel de la sección «Logotipos»
+   Para sumar uno: copiá la imagen (fondo blanco) a assets/img/logos/
+   y agregá una línea { nombre, imagen }. «nota» es opcional.
+   ========================================================= */
+window.LOGOS = [
+  { nombre: "Kora de Dragón", imagen: L + "kora-de-dragon.webp" },
+  { nombre: "Amora indumentaria", imagen: L + "amora.webp" },
+  { nombre: "señalARTE", imagen: L + "senalarte.webp" },
+  { nombre: "Oasis", imagen: L + "oasis.webp" },
+  { nombre: "Rival", imagen: L + "rival.webp" },
+  { nombre: "COA Artigas", imagen: L + "coa-artigas.webp" },
+  { nombre: "Vista Cadiao", imagen: L + "vista-cadiao.webp" },
+  { nombre: "ER Desarrollo web", imagen: L + "er-desarrollo-web.webp" },
+  { nombre: "Starbucks", imagen: L + "starbucks-concepto.webp", nota: "Rediseño conceptual, no oficial" }
+];
+
+/* =========================================================
+   OPINIONES DE CLIENTES — versiones resumidas
+   ========================================================= */
+window.OPINIONES = [
+  { texto: "Trabajar con Alexander fue un antes y un después para nuestra marca. Captó perfectamente la esencia que buscábamos transmitir.", nombre: "Martín Cáceres", rol: "Fundador de emprendimiento local" },
+  { texto: "El proceso de rebranding con OUSIA fue impecable. Hoy nuestra empresa luce moderna, sólida y comunica exactamente lo que somos.", nombre: "Valentina Suárez", rol: "Directora de proyecto editorial" },
+  { texto: "Destaco muchísimo la creatividad y la seriedad en los plazos de entrega. Nos ayudó a diferenciarnos por completo en el mercado.", nombre: "Joaquín Pérez", rol: "Emprendedor y diseñador de servicios" }
 ];

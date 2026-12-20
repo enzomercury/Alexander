@@ -360,3 +360,68 @@ section{position:relative}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;translate:none}
 }
+
+/* =========================================================
+   AGREGADOS: esencia, logotipos, opiniones, contacto doble
+   ========================================================= */
+.essence{font:600 clamp(20px,2.2vw,26px)/1.35 var(--display);color:#fff!important;margin-bottom:.8em}
+.essence strong{color:var(--green)}
+.about-copy em{font-style:normal;color:#c6ff9e}
+
+/* chip que salta al carrusel */
+.chip-jump{display:inline-flex;align-items:center;text-decoration:none;background:var(--black);color:#fff;box-shadow:0 10px 24px -12px #000}
+.chip-jump:hover{box-shadow:0 0 0 1.5px var(--green) inset,0 10px 24px -12px #000}
+
+/* ---------- carrusel de logotipos ---------- */
+.logos{margin-top:70px;padding:clamp(26px,4vw,44px) 0 30px;border-radius:32px;background:
+  radial-gradient(ellipse 50% 60% at 85% 0%,rgba(155,0,255,.35),transparent 70%),
+  radial-gradient(ellipse 40% 50% at 0% 100%,rgba(98,195,50,.22),transparent 70%),var(--black);
+  color:#fff;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:90px}
+.logos-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;padding:0 clamp(22px,4vw,44px)}
+.logos-head h3{font-size:clamp(26px,3.4vw,40px);font-weight:800;text-transform:uppercase;margin-bottom:.25em}
+.logos-head p{margin:0;opacity:.7}
+.logos-nav{display:flex;gap:10px}
+.logo-track{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px calc(50% - min(170px,38vw)) 30px;scrollbar-width:none;perspective:1000px}
+.logo-track::-webkit-scrollbar{display:none}
+.logo-slide{flex:0 0 min(340px,76vw);scroll-snap-align:center;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:zoom-in;text-align:center;transition:transform .6s var(--ease),opacity .6s;opacity:.45;transform:scale(.86) rotateY(var(--ry,0deg))}
+.logo-slide.on{opacity:1;transform:scale(1)}
+.logo-plate{display:grid;place-items:center;aspect-ratio:1;border-radius:26px;background:#fff;padding:12%;box-shadow:0 2px 0 #e9e7ef inset,0 40px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.4);position:relative;overflow:hidden}
+.logo-plate::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0) 40%,rgba(155,0,255,.08) 70%,rgba(98,195,50,.1));pointer-events:none}
+.logo-plate img{width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
+.logo-slide:hover .logo-plate img{transform:scale(1.06)}
+.logo-slide.on .logo-plate{box-shadow:0 2px 0 #e9e7ef inset,0 50px 70px -24px rgba(0,0,0,.95),0 0 60px -10px rgba(155,0,255,.55)}
+.logo-cap{display:grid;gap:2px;margin-top:16px}
+.logo-cap b{font:700 16px var(--display)}
+.logo-cap small{font-size:13px;opacity:.6}
+.logo-dots{display:flex;justify-content:center;flex-wrap:wrap}
+.logo-dots button{width:32px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.logo-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.logo-dots button[aria-current=true]::before{width:22px;border-radius:5px;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+/* ---------- opiniones (sutil) ---------- */
+.quotes{background:var(--paper);color:var(--ink);padding:clamp(60px,8vw,90px) 0;overflow:hidden}
+.quotes-head h2{font-size:clamp(24px,3vw,34px);color:var(--violet);margin-bottom:26px}
+.q-viewport{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.q-track{display:flex;width:max-content;animation:mq 60s linear infinite}
+.q-viewport:hover .q-track{animation-play-state:paused}
+.q-group{display:flex;gap:20px;padding-right:20px}
+.q{margin:0;width:min(400px,80vw);padding:24px 24px 20px;border-radius:22px;background:#fff;box-shadow:0 20px 40px -26px rgba(40,20,90,.45),0 0 0 1px rgba(20,18,22,.06);display:flex;flex-direction:column;gap:14px}
+.q .q-stars{color:var(--green);letter-spacing:2px;font-size:15px;text-shadow:0 0 10px rgba(98,195,50,.4)}
+.q blockquote{margin:0;font-size:15.5px;line-height:1.55;font-style:italic;color:#3a3642;flex:1}
+.q figcaption{display:flex;align-items:center;gap:12px;font-size:13px;color:#6d6875;padding-top:14px;border-top:1px solid #eeecf2}
+.q figcaption b{display:block;color:var(--ink);font-size:14.5px}
+.ini{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--display);background:var(--violet);color:#fff}
+.q:nth-child(3n+2) .ini{background:var(--green);color:var(--black)}
+
+/* ---------- contacto: dos vías ---------- */
+.send{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.send .btn{margin:0;padding:0 14px}
+.btn-wa{background:var(--green);color:var(--black);box-shadow:0 12px 26px -10px rgba(98,195,50,.9)}
+.channels i.wa{background:var(--green)}
+.channels i.wa svg{stroke:var(--black)}
+@media(max-width:420px){.send{grid-template-columns:1fr}}
+
+/* ---------- crédito ---------- */
+.credit{font-size:13px;margin:14px 0 0;opacity:.75}
+.credit a{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(98,195,50,.4)}
+.credit a:hover{border-color:var(--green)}

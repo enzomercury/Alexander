@@ -5,6 +5,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const PROY = window.PROYECTOS || [];
+  const LOGOS = window.LOGOS || [];
+  const OPIN = window.OPINIONES || [];
   const CFG = window.OUSIA_CONFIG || {};
 
   /* ---------------- íconos (trazos simples) ---------------- */
@@ -105,7 +107,8 @@
   const cats = ["Todos", ...new Set(PROY.map(p => p.categoria))];
   let current = "Todos";
   const count = c => c === "Todos" ? PROY.length : PROY.filter(p => p.categoria === c).length;
-  filters.innerHTML = cats.map(c => `<button class="chip" role="tab" aria-selected="${c === current}" data-cat="${esc(c)}">${esc(c)}<b>${count(c)}</b></button>`).join("");
+  filters.innerHTML = cats.map(c => `<button class="chip" role="tab" aria-selected="${c === current}" data-cat="${esc(c)}">${esc(c)}<b>${count(c)}</b></button>`).join("") +
+    (LOGOS.length ? `<a class="chip chip-jump" href="#logotipos">Logotipos<b>${LOGOS.length}</b></a>` : "");
 
   const renderGrid = () => {
     const list = PROY.filter(p => current === "Todos" || p.categoria === current);
@@ -133,7 +136,7 @@
     });
   };
   filters.addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
+    const b = e.target.closest("button.chip"); if (!b) return;
     current = b.dataset.cat;
     $$(".chip", filters).forEach(c => c.setAttribute("aria-selected", c === b));
     renderGrid();
@@ -154,8 +157,8 @@
     const multi = proj.imagenes.length > 1;
     $("#lbPrev").hidden = $("#lbNext").hidden = !multi;
   };
-  const openLB = id => {
-    proj = PROY.find(p => p.id === id); if (!proj) return;
+  const openLB = (id, start = 0) => {
+    proj = typeof id === "object" ? id : PROY.find(p => p.id === id); if (!proj) return;
     lastFocus = document.activeElement;
     $("#lbCat").textContent = proj.categoria + (proj.anio ? " · " + proj.anio : "");
     $("#lbTitle").textContent = proj.titulo;
@@ -165,7 +168,7 @@
     $$("button", thumbs).forEach((b, j) => b.addEventListener("click", () => show(j)));
     lb.hidden = false;
     document.body.style.overflow = "hidden";
-    show(0);
+    show(start);
     $(".lb-close", lb).focus();
   };
   const closeLB = () => {
@@ -255,22 +258,85 @@
   ];
   $("#steps").innerHTML = PASOS.map((p, i) => `<li><b>${p.t}</b><span>${p.d}</span><div class="bar"><i style="width:${(i + 1) * 25}%"></i></div></li>`).join("");
 
+  /* ---------------- logotipos (carrusel) ---------------- */
+  const track = $("#logoTrack"), ldots = $("#logoDots");
+  const logoProj = {
+    id: "logotipos", titulo: "Logotipos", categoria: "Logotipos",
+    resumen: "Selección de marcas diseñadas para distintos rubros.",
+    imagenes: LOGOS.map(l => l.imagen)
+  };
+  track.innerHTML = LOGOS.map((l, i) => `
+    <button class="logo-slide" data-i="${i}" aria-label="Ampliar logo ${esc(l.nombre)}">
+      <span class="logo-plate"><img src="${esc(l.imagen)}" alt="Logo de ${esc(l.nombre)}" loading="lazy"></span>
+      <span class="logo-cap"><b>${esc(l.nombre)}</b>${l.nota ? `<small>${esc(l.nota)}</small>` : ""}</span>
+    </button>`).join("");
+  const slides = $$(".logo-slide", track);
+  ldots.innerHTML = slides.map((_, i) => `<button aria-label="Ir al logo ${i + 1}"></button>`).join("");
+  const ldotBtns = $$("button", ldots);
+  let lIdx = 0, auto = null;
+  const lGo = i => {
+    lIdx = (i + slides.length) % slides.length;
+    track.scrollTo({ left: slides[lIdx].offsetLeft - track.offsetLeft - (track.clientWidth - slides[lIdx].clientWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+  };
+  const lObs = new IntersectionObserver(es => es.forEach(en => {
+    en.target.classList.toggle("on", en.intersectionRatio > 0.7);
+    if (en.intersectionRatio > 0.7) {
+      const i = slides.indexOf(en.target);
+      const mid = Math.abs(en.boundingClientRect.left + en.boundingClientRect.width / 2 - (track.getBoundingClientRect().left + track.clientWidth / 2));
+      if (mid < en.boundingClientRect.width / 2) { lIdx = i; ldotBtns.forEach((d, j) => d.setAttribute("aria-current", j === i)); }
+    }
+  }), { root: track, threshold: [0, 0.7, 1] });
+  slides.forEach(sl => lObs.observe(sl));
+  slides.forEach((sl, i) => sl.addEventListener("click", () => openLB(logoProj, i)));
+  ldotBtns.forEach((d, i) => d.addEventListener("click", () => lGo(i)));
+  $("#logoPrev").addEventListener("click", () => lGo(lIdx - 1));
+  $("#logoNext").addEventListener("click", () => lGo(lIdx + 1));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); lGo(lIdx + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); lGo(lIdx - 1); }
+  });
+  const stopAuto = () => { clearInterval(auto); auto = null; };
+  const startAuto = () => { if (!reduce && !auto) auto = setInterval(() => { if (lb.hidden) lGo(lIdx + 1); }, 3200); };
+  const logosBox = $("#logotipos");
+  ["pointerenter", "focusin", "touchstart"].forEach(ev => logosBox.addEventListener(ev, stopAuto, { passive: true }));
+  ["pointerleave", "focusout"].forEach(ev => logosBox.addEventListener(ev, startAuto));
+  const visObs = new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? startAuto() : stopAuto()), { threshold: 0.3 });
+  visObs.observe(logosBox);
+
+  /* ---------------- opiniones (cinta continua) ---------------- */
+  const qCard = o => `
+    <figure class="q">
+      <span class="q-stars" aria-label="5 estrellas">★★★★★</span>
+      <blockquote>«${esc(o.texto)}»</blockquote>
+      <figcaption><span class="ini">${esc(o.nombre.split(" ").map(w => w[0]).join("").slice(0, 2))}</span><span><b>${esc(o.nombre)}</b>${esc(o.rol)}</span></figcaption>
+    </figure>`;
+  const qSet = OPIN.map(qCard).join("");
+  // se repite el grupo para que la cinta no tenga cortes
+  $("#qTrack").innerHTML = `<div class="q-group">${qSet}${qSet}</div><div class="q-group" aria-hidden="true">${qSet}${qSet}</div>`;
+
   /* ---------------- contacto ---------------- */
   const ch = [];
-  if (CFG.instagram) ch.push(`<li><a href="https://instagram.com/${encodeURIComponent(CFG.instagram)}" target="_blank" rel="noopener"><i>${svg("ig")}</i>@${esc(CFG.instagram)}</a></li>`);
+  if (CFG.whatsapp) ch.push(`<li><a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener"><i class="wa">${svg("wa")}</i>${esc(CFG.whatsappTexto || "WhatsApp")}</a></li>`);
   if (CFG.email) ch.push(`<li><a href="mailto:${esc(CFG.email)}"><i>${svg("mail")}</i>${esc(CFG.email)}</a></li>`);
-  if (CFG.whatsapp) ch.push(`<li><a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener"><i>${svg("wa")}</i>WhatsApp</a></li>`);
+  (CFG.instagram || []).forEach(ig => ch.push(`<li><a href="https://instagram.com/${encodeURIComponent(ig.usuario)}" target="_blank" rel="noopener"><i>${svg("ig")}</i>@${esc(ig.usuario)}</a></li>`));
   $("#channels").innerHTML = ch.join("");
 
   $("#form").addEventListener("submit", e => {
     e.preventDefault();
     const f = e.target, note = $("#formNote");
+    const via = e.submitter?.value || "wa";
     if (!f.checkValidity()) { note.textContent = "Completá los tres campos con un correo válido."; f.reportValidity(); return; }
     const nombre = f.nombre.value.trim(), msg = f.mensaje.value.trim(), mail = f.email.value.trim();
-    if (!CFG.email) { note.textContent = "Falta configurar el correo de destino en js/proyectos.js. Mientras tanto, escribí por Instagram."; return; }
-    const body = `${msg}\n\n${nombre} · ${mail}`;
-    location.href = `mailto:${CFG.email}?subject=${encodeURIComponent("Proyecto con Ousia · " + nombre)}&body=${encodeURIComponent(body)}`;
-    note.innerHTML = `Se abrió tu programa de correo. Si no se abrió, escribí a <code>${esc(CFG.email)}</code>.`;
+    const texto = `Hola, soy ${nombre} (${mail}).\n\n${msg}`;
+    if (via === "wa") {
+      const url = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(texto)}`;
+      const w = window.open(url, "_blank", "noopener");
+      if (!w) location.href = url;
+      note.innerHTML = `Se abrió WhatsApp con tu mensaje listo para enviar. Si no se abrió, escribí al <b>${esc(CFG.whatsappTexto)}</b>.`;
+    } else {
+      location.href = `mailto:${CFG.email}?subject=${encodeURIComponent("Proyecto con Ousia · " + nombre)}&body=${encodeURIComponent(texto)}`;
+      note.innerHTML = `Se abrió tu programa de correo. Si no se abrió, escribí a <code>${esc(CFG.email)}</code>.`;
+    }
   });
 
   /* ---------------- aparición al hacer scroll ---------------- */

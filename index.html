@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alexander Silveira · Ousia</title>
-<meta name="claude:search" content="Portafolio de diseño gráfico del estudio Ousia: identidad de marca, ilustración, indumentaria, editorial, señalética y publicidad. Se recorre con una pantalla de carga animada, galería filtrable con visor de imágenes y escenas en 3D con luces. Estética en negro, violeta, verde y gris con un pulpo como mascota.">
+<meta name="claude:search" content="Portafolio de diseño gráfico del estudio Ousia: identidad de marca, ilustración, indumentaria, editorial, señalética y publicidad. Se recorre con una pantalla de carga animada, galería filtrable con visor de imágenes, carrusel de logotipos, opiniones de clientes y escenas en 3D con luces. Estética en negro, violeta, verde y gris con un pulpo como mascota.">
 <meta name="description" content="Alexander Silveira, diseñador gráfico. Ousia: no es solo diseño, es esencia.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="assets/img/brand/isotipo.png">
@@ -92,9 +92,10 @@
   <div class="tentacle-bg" aria-hidden="true"></div>
   <div class="wrap about-grid">
     <div class="about-copy reveal">
-      <h2>Diseño que comunica,<br>no que decora.</h2>
-      <p>Soy <strong>Alexander Silveira</strong>, diseñador gráfico y creador de <strong>Ousia</strong>, un estudio creativo de diseño gráfico e indumentaria. Ousia es una palabra griega que significa <em>esencia</em>, y es lo que busco en cada marca: entender su propósito antes de dibujar la primera línea.</p>
-      <p>Trabajo con emprendedores, empresas y comercios que quieren crear su marca o darle una identidad propia. Mi objetivo es que el diseño deje de verse como algo decorativo y empiece a usarse como una herramienta para comunicar.</p>
+      <h2>La esencia detrás de Ousia</h2>
+      <p class="essence">El término griego <strong>OUSIA</strong> representa la sustancia primordial, la esencia inmutable de las cosas.</p>
+      <p>Con esa misma premisa desarrollo proyectos de diseño que van más allá de lo meramente estético: busco conectar marcas con su alma auténtica y con su público objetivo.</p>
+      <p>Soy <strong>Alexander Silveira</strong>, técnico en Comunicación Visual y diseñador gráfico en Uruguay. Combino análisis estratégico, narrativa visual moderna y experimentación técnica para dar vida a proyectos de <em>branding, rebranding, diseño editorial y comunicación visual</em> de alto impacto.</p>
       <div class="mv">
         <div><h3>Misión</h3><p>Diseñar marcas con personalidad y ofrecer un servicio de calidad que cumpla los objetivos, metas y expectativas de cada cliente.</p></div>
         <div><h3>Visión</h3><p>Transformar la forma en que se entiende el diseño gráfico y ser un estudio que crea marcas con identidad propia.</p></div>
@@ -113,6 +114,21 @@
     </div>
     <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoría"></div>
     <div class="grid" id="grid"></div>
+
+    <div class="logos" id="logotipos">
+      <div class="logos-head">
+        <div>
+          <h3>Logotipos</h3>
+          <p>Marcas diseñadas para distintos rubros. Pasá con las flechas o deslizá.</p>
+        </div>
+        <div class="logos-nav">
+          <button class="round dark" id="logoPrev" aria-label="Logo anterior">←</button>
+          <button class="round dark" id="logoNext" aria-label="Logo siguiente">→</button>
+        </div>
+      </div>
+      <div class="logo-track" id="logoTrack" tabindex="0" aria-label="Carrusel de logotipos"></div>
+      <div class="logo-dots" id="logoDots"></div>
+    </div>
   </div>
 </section>
 
@@ -219,6 +235,14 @@
   </div>
 </section>
 
+<!-- ============ OPINIONES ============ -->
+<section class="quotes" aria-labelledby="quotesTitle">
+  <div class="wrap quotes-head">
+    <h2 id="quotesTitle">Lo que dicen mis clientes</h2>
+  </div>
+  <div class="q-viewport"><div class="q-track" id="qTrack"></div></div>
+</section>
+
 <!-- ============ CONTACTO ============ -->
 <section id="contacto" class="contact">
   <img class="peek" src="assets/img/brand/conrado.png" alt="" aria-hidden="true">
@@ -235,7 +259,10 @@
       <input id="f-email" name="email" type="email" autocomplete="email" required>
       <label for="f-msg">¿Qué querés crear?</label>
       <textarea id="f-msg" name="mensaje" rows="4" required></textarea>
-      <button class="btn btn-dark" type="submit">Enviar mensaje</button>
+      <div class="send">
+        <button class="btn btn-wa" type="submit" value="wa">Enviar por WhatsApp</button>
+        <button class="btn btn-dark" type="submit" value="mail">Enviar por correo</button>
+      </div>
       <p class="form-note" id="formNote" role="status"></p>
     </form>
   </div>
@@ -247,6 +274,7 @@
     <img src="assets/img/brand/logo-ousia.png" alt="Ousia" class="foot-logo">
     <p>Alexander Silveira · Diseño gráfico e indumentaria</p>
     <p class="foot-small">Este manual es solo el comienzo. Gracias por formar parte.</p>
+    <p class="credit">Desarrollado por <a href="https://erdevs.com" target="_blank" rel="noopener">erdevs.com</a></p>
   </div>
 </footer>
 

@@ -25,6 +25,16 @@ python3 -m http.server 8000
 2. En `js/proyectos.js`, sumá un objeto al final de `PROYECTOS` (hay un ejemplo comentado).
 3. Si la categoría es nueva, aparece sola como filtro. `destacado: true` hace la tarjeta más grande.
 
+## Agregar un logo al carrusel
+
+Copiá la imagen (fondo blanco) a `assets/img/logos/` y sumá una línea en `LOGOS`, al final de `js/proyectos.js`.
+
+## Opiniones de clientes
+
+Están en `OPINIONES`, al final de `js/proyectos.js`. Son versiones resumidas de las originales.
+
 ## Contacto
 
-Completá `email` y `whatsapp` en `OUSIA_CONFIG` (arriba de `js/proyectos.js`). Sin correo, el formulario avisa que falta configurarlo.
+Correo, WhatsApp e Instagram se configuran en `OUSIA_CONFIG`, arriba de `js/proyectos.js`. El formulario deja elegir entre enviar por WhatsApp (abre el chat con el mensaje armado) o por correo.
+
+Desarrollado por [erdevs.com](https://erdevs.com).

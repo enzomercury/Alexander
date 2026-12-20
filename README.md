@@ -63,7 +63,7 @@ En `index.html`, los archivos CSS y JS llevan `?v=...`. Cambiá ese número cada
   python3 tools/idiomas.py
   ```
 
-  Ese script regenera `pt/index.html`, la cabecera para buscadores de las dos versiones (título, descripción, datos estructurados, verificación de Google Search Console), las preguntas frecuentes, `sitemap.xml` y `llms.txt`.
+  Ese script regenera `pt/index.html`, la cabecera para buscadores de las dos versiones (título, descripción, datos estructurados, verificación de Google Search Console y Bing), las preguntas frecuentes, `sitemap.xml` y `llms.txt`.
 - Si cambiás un texto de `index.html`, agregá su traducción en la lista `TEXTOS` de `tools/idiomas.py`. Si te olvidás, el script avisa qué texto no encontró y no escribe nada.
 - Textos que arma el JavaScript: en `js/main.js`, con la forma `tx("español", "português")`.
 - Trabajos, colecciones, logos y opiniones: en `js/proyectos.js`, campo `pt` de cada uno. Si un trabajo nuevo no tiene `pt`, en la versión portuguesa aparece en español.

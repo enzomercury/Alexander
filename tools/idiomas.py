@@ -27,6 +27,7 @@ import sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 U = "https://ousia.lat/"
 GOOGLE = "ewkQBEtqdVnZIGNc73QBjNN-OPn44yYFhSl9Qy3Ofc8"
+BING = "756943299EF6974773EAA4D18A27338E"
 HOY = "2026-12-20"
 
 # ----------------------------------------------------------------------
@@ -349,6 +350,7 @@ def cabecera(k):
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Alexander Silveira">
 <meta name="google-site-verification" content="{GOOGLE}">
+<meta name="msvalidate.01" content="{BING}">
 <meta name="geo.region" content="UY">
 <meta name="geo.placename" content="Ciudad de la Costa (Canelones) y Artigas, Uruguay">
 <link rel="alternate" type="text/plain" href="{U}llms.txt" title="{d["llms_title"]}">

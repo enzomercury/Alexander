@@ -102,47 +102,102 @@
   $("#values").innerHTML = VALORES.map(v => `
     <div class="val reveal"><div class="vi">${svg(v.i)}</div><h3>${v.t}</h3><p>${v.d}</p></div>`).join("");
 
-  /* ---------------- proyectos ---------------- */
-  const grid = $("#grid"), filters = $("#filters");
-  const cats = ["Todos", ...new Set(PROY.map(p => p.categoria))];
-  let current = "Todos";
-  const count = c => c === "Todos" ? PROY.length : PROY.filter(p => p.categoria === c).length;
-  filters.innerHTML = cats.map(c => `<button class="chip" role="tab" aria-selected="${c === current}" data-cat="${esc(c)}">${esc(c)}<b>${count(c)}</b></button>`).join("") +
-    (LOGOS.length ? `<a class="chip chip-jump" href="#logotipos">Logotipos<b>${LOGOS.length}</b></a>` : "");
-
-  const renderGrid = () => {
-    const list = PROY.filter(p => current === "Todos" || p.categoria === current);
-    grid.innerHTML = list.map((p, i) => `
-      <button class="card${p.destacado && current === "Todos" ? " big" : ""}" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i, 8) * 60}ms" aria-label="Ver ${esc(p.titulo)}">
+  /* ---------------- proyectos por colección ---------------- */
+  const COLS = window.COLECCIONES || [];
+  const colsBox = $("#colecciones");
+  const cardHTML = (p, i, big) => `
+      <button class="card${big ? " big" : ""}" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i, 8) * 60}ms" aria-label="Ver ${esc(p.titulo)}">
         <div class="thumb"><img src="${esc(p.portada)}" alt="" loading="lazy"><span class="count">${p.imagenes.length} ${p.imagenes.length === 1 ? "imagen" : "imágenes"}</span></div>
         <div class="meta"><span class="tag">${esc(p.categoria)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p></div>
         <span class="glare"></span>
-      </button>`).join("") + (current === "Todos" ? `
-      <div class="card soon" aria-label="Espacio para el próximo proyecto"><div><div class="plus">+</div><h3>Próximo proyecto</h3><p style="opacity:.7;margin:0">Acá va tu marca.</p></div></div>` : "");
-    bindCards();
-  };
-  const bindCards = () => {
-    $$(".card[data-id]", grid).forEach(card => {
-      card.addEventListener("click", () => openLB(card.dataset.id));
-      if (!finePointer || reduce) return;
-      card.addEventListener("pointermove", e => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--mx", x * 100 + "%");
-        card.style.setProperty("--my", y * 100 + "%");
-        card.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-6px)`;
-      });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      </button>`;
+  const pageHTML = (p, j) => `
+      <button class="page-thumb" data-id="${esc(p.id)}" data-i="${j}" style="animation-delay:${Math.min(j, 10) * 50}ms" aria-label="Ver lámina ${j + 1} de ${esc(p.titulo)}">
+        <img src="${esc(p.imagenes[j])}" alt="" loading="lazy"><span>${String(j + 1).padStart(2, "0")}</span>
+      </button>`;
+  const tilt = el => {
+    if (!finePointer || reduce) return;
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--mx", x * 100 + "%");
+      el.style.setProperty("--my", y * 100 + "%");
+      el.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-6px)`;
     });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   };
-  filters.addEventListener("click", e => {
-    const b = e.target.closest("button.chip"); if (!b) return;
-    current = b.dataset.cat;
-    $$(".chip", filters).forEach(c => c.setAttribute("aria-selected", c === b));
-    renderGrid();
+
+  colsBox.innerHTML = COLS.map(c => {
+    const list = PROY.filter(p => p.coleccion === c.id);
+    const single = list.length === 1;
+    const n = single ? list[0].imagenes.length : list.length;
+    const cats = [...new Set(list.map(p => p.categoria))];
+    return `
+    <article class="col col-${esc(c.tema || "ousia")}" data-col="${esc(c.id)}">
+      <div class="col-head">
+        <div class="col-cover"><img src="${esc(c.portada)}" alt="Portada de ${esc(c.titulo)}" loading="lazy"></div>
+        <div class="col-txt">
+          <span class="col-sub">${esc(c.subtitulo || "")}</span>
+          <h3>${esc(c.titulo)}</h3>
+          <p>${esc(c.descripcion || "")}</p>
+          ${single ? "" : `<ul class="col-cats">${cats.map(k => `<li>${esc(k)}</li>`).join("")}</ul>`}
+          <button class="btn col-toggle" aria-expanded="false" aria-controls="body-${esc(c.id)}">
+            <span class="lbl">${single ? `Ver las ${n} láminas` : `Ver los ${n} trabajos`}</span><span class="chev" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="col-body" id="body-${esc(c.id)}" hidden>
+        <div class="col-inner">
+          ${!single && cats.length > 2 ? `<div class="filters" role="tablist" aria-label="Filtrar ${esc(c.titulo)} por categoría">${["Todos", ...cats].map((k, i) => `<button class="chip" role="tab" aria-selected="${i === 0}" data-cat="${esc(k)}">${esc(k)}<b>${k === "Todos" ? list.length : list.filter(p => p.categoria === k).length}</b></button>`).join("")}</div>` : ""}
+          <div class="${single ? "pages" : "grid"}"></div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  $$(".col", colsBox).forEach(col => {
+    const c = COLS.find(x => x.id === col.dataset.col);
+    const list = PROY.filter(p => p.coleccion === c.id);
+    const single = list.length === 1;
+    const body = $(".col-body", col), btn = $(".col-toggle", col), lbl = $(".lbl", btn);
+    const target = $(".grid, .pages", col);
+    let cat = "Todos", rendered = false;
+    const render = () => {
+      if (single) {
+        target.innerHTML = list[0].imagenes.map((_, j) => pageHTML(list[0], j)).join("");
+        $$(".page-thumb", target).forEach(t => t.addEventListener("click", () => openLB(t.dataset.id, +t.dataset.i)));
+      } else {
+        const shown = list.filter(p => cat === "Todos" || p.categoria === cat);
+        target.innerHTML = shown.map((p, i) => cardHTML(p, i, p.destacado && cat === "Todos")).join("");
+        $$(".card", target).forEach(card => { card.addEventListener("click", () => openLB(card.dataset.id)); tilt(card); });
+      }
+      rendered = true;
+    };
+    const fl = $(".filters", col);
+    fl?.addEventListener("click", e => {
+      const b = e.target.closest("button.chip"); if (!b) return;
+      cat = b.dataset.cat;
+      $$(".chip", fl).forEach(x => x.setAttribute("aria-selected", x === b));
+      render();
+    });
+    const closedLabel = lbl.textContent;
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      if (open && !rendered) render();
+      btn.setAttribute("aria-expanded", open);
+      col.classList.toggle("open", open);
+      lbl.textContent = open ? "Cerrar colección" : closedLabel;
+      if (open) {
+        body.hidden = false;
+        requestAnimationFrame(() => body.classList.add("show"));
+      } else {
+        body.classList.remove("show");
+        setTimeout(() => { if (btn.getAttribute("aria-expanded") === "false") body.hidden = true; }, reduce ? 0 : 450);
+        col.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    });
   });
-  renderGrid();
-  addEventListener("claude:export", e => e.detail?.setRows?.("#grid", PROY.map(p => ({ Proyecto: p.titulo, Categoría: p.categoria, Año: String(p.anio || ""), Descripción: p.resumen }))));
+  addEventListener("claude:export", e => e.detail?.setRows?.("#colecciones", PROY.map(p => ({ Colección: (COLS.find(c => c.id === p.coleccion) || {}).titulo || "", Proyecto: p.titulo, Categoría: p.categoria, Año: String(p.anio || ""), Descripción: p.resumen }))));
 
   /* ---------------- visor (lightbox) ---------------- */
   const lb = $("#lightbox"), lbImg = $("#lbImg"), thumbs = $("#lbThumbs");

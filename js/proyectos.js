@@ -25,11 +25,38 @@ const P = "assets/img/portfolio/";
 const L = "assets/img/logos/";
 const RO = "assets/img/roman/";
 
+/* =========================================================
+   COLECCIONES — cada marca se muestra cerrada y se despliega
+   con un botón. Para una marca nueva: agregá una colección acá
+   y poné su id en el campo «coleccion» de cada proyecto.
+   Si la colección tiene un solo proyecto, al desplegarla se
+   muestran directamente sus láminas.
+   ========================================================= */
+window.COLECCIONES = [
+  {
+    id: "ousia",
+    titulo: "Ousia",
+    subtitulo: "Manual de marca y aplicaciones · 2025",
+    descripcion: "La identidad completa del estudio: logotipo, Conrado, paleta, patrones, papelería, indumentaria, campaña, editorial, señalética, ploteo y más.",
+    portada: P + "ousia-08.webp",
+    tema: "ousia"
+  },
+  {
+    id: "roman",
+    titulo: "Román Odontología",
+    subtitulo: "Manual de identidad visual · 2026",
+    descripcion: "Un símbolo que une nombre y especialidad: la R de Román dentro de la pieza dental y una órbita que sugiere cuidado. Paleta menta y verde profundo.",
+    portada: RO + "roman-01.webp",
+    tema: "roman"
+  }
+];
+
 window.PROYECTOS = [
   {
     id: "roman-odontologia",
     titulo: "Román Odontología",
     categoria: "Branding",
+    coleccion: "roman",
     anio: 2026,
     destacado: true,
     portada: RO + "roman-01.webp",
@@ -41,6 +68,7 @@ window.PROYECTOS = [
     id: "identidad-ousia",
     titulo: "Identidad Ousia",
     categoria: "Branding",
+    coleccion: "ousia",
     anio: 2025,
     destacado: true,
     portada: P + "ousia-08.webp",
@@ -52,6 +80,7 @@ window.PROYECTOS = [
     id: "conrado",
     titulo: "Conrado, guía de lo invisible",
     categoria: "Ilustración",
+    coleccion: "ousia",
     anio: 2025,
     destacado: true,
     portada: P + "conrado-ficha.webp",
@@ -63,6 +92,7 @@ window.PROYECTOS = [
     id: "color-tipo",
     titulo: "Paleta y tipografía",
     categoria: "Branding",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "tentaculo.webp",
     resumen:
@@ -73,6 +103,7 @@ window.PROYECTOS = [
     id: "patrones",
     titulo: "Patrones digitales y manuales",
     categoria: "Ilustración",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "ousia-14.webp",
     resumen:
@@ -83,6 +114,7 @@ window.PROYECTOS = [
     id: "papeleria",
     titulo: "Papelería corporativa",
     categoria: "Branding",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "papeleria.webp",
     resumen: "Tarjetas, hojas membretadas, sobres y carpetas que llevan el sistema gráfico de Ousia a cada pieza impresa.",
@@ -92,6 +124,7 @@ window.PROYECTOS = [
     id: "despegue-coleccion",
     titulo: "Colección El Despegue",
     categoria: "Indumentaria",
+    coleccion: "ousia",
     anio: 2025,
     destacado: true,
     portada: P + "remera-modelo.webp",
@@ -103,6 +136,7 @@ window.PROYECTOS = [
     id: "despegue-campana",
     titulo: "Campaña Edición Limitada",
     categoria: "Publicidad",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "cartel-poster.webp",
     resumen: "Cartelería y banners colgantes para el lanzamiento de El Despegue, del póster al exhibidor rodante.",
@@ -112,6 +146,7 @@ window.PROYECTOS = [
     id: "revista",
     titulo: "Revista Ousia",
     categoria: "Editorial",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "revistas.webp",
     resumen: "Diseño editorial de una revista sobre marketing, storytelling y diseño con IA, con la colección El Despegue en portada.",
@@ -121,6 +156,7 @@ window.PROYECTOS = [
     id: "senaletica",
     titulo: "Señalética corporativa",
     categoria: "Espacios",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "senal-reunion.webp",
     resumen: "Familia de pictogramas y sistema de señales para orientar dentro del estudio: zona de creatividad, sala de reunión, terraza y más.",
@@ -130,6 +166,7 @@ window.PROYECTOS = [
     id: "fachada",
     titulo: "Fachada del estudio",
     categoria: "Espacios",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "ousia-16.webp",
     resumen: "La marca aplicada a la arquitectura: el isotipo como protagonista de la fachada.",
@@ -139,6 +176,7 @@ window.PROYECTOS = [
     id: "ploteo",
     titulo: "Ploteo vehicular",
     categoria: "Publicidad",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "jeep.webp",
     resumen: "Conrado abraza el vehículo: un ploteo en verde y violeta pensado para que la marca se mueva por la ciudad.",
@@ -148,6 +186,7 @@ window.PROYECTOS = [
     id: "carteles",
     titulo: "Tu empresa necesita destacarse",
     categoria: "Publicidad",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "cartel-calle.webp",
     resumen: "Serie de carteles para vía pública: «No es solo diseño. Es esencia».",
@@ -157,6 +196,7 @@ window.PROYECTOS = [
     id: "merch",
     titulo: "Piezas y exhibidores",
     categoria: "Producto",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "ousia-34.webp",
     resumen: "Mini calendario 2026, llavero, imán, stickers y exhibidores para revista, producto y manual.",
@@ -166,6 +206,7 @@ window.PROYECTOS = [
     id: "mockups",
     titulo: "Mockups en contexto",
     categoria: "Indumentaria",
+    coleccion: "ousia",
     anio: 2025,
     portada: P + "surf.webp",
     resumen: "La marca fuera del papel: tabla de surf y remera frente al mar.",
@@ -177,6 +218,7 @@ window.PROYECTOS = [
     id: "nuevo-proyecto",
     titulo: "Nombre del proyecto",
     categoria: "Branding",
+    coleccion: "ousia",
     anio: 2026,
     portada: P + "mi-portada.webp",
     resumen: "Una o dos frases sobre el encargo y la solución.",

@@ -19,10 +19,14 @@ python3 -m http.server 8000
 - `assets/img/brand/`: logo, isotipo y Conrado recortados del manual.
 - `assets/img/portfolio/`: láminas y recortes del PDF.
 
+## Colecciones
+
+Los trabajos se agrupan por marca en `COLECCIONES` (arriba de `PROYECTOS` en `js/proyectos.js`). Cada colección aparece cerrada y se despliega con su botón. Para sumar una marca nueva, agregá una colección y usá su `id` en el campo `coleccion` de sus proyectos. Si tiene un solo proyecto, al desplegarla se ven directamente sus láminas.
+
 ## Agregar un proyecto
 
 1. Copiá las imágenes a `assets/img/portfolio/`.
-2. En `js/proyectos.js`, sumá un objeto al final de `PROYECTOS` (hay un ejemplo comentado).
+2. En `js/proyectos.js`, sumá un objeto al final de `PROYECTOS` con su `coleccion` (hay un ejemplo comentado).
 3. Si la categoría es nueva, aparece sola como filtro. `destacado: true` hace la tarjeta más grande.
 
 ## Agregar un logo al carrusel

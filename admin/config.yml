@@ -9,10 +9,9 @@ backend:
   name: github
   repo: enzomercury/Alexander
   branch: main
-  # Inicio de sesión con el botón de GitHub: va la dirección del
-  # servicio de Cloudflare (ver README, «Panel de contenido»).
-  # Mientras no esté, se entra con un token de acceso de GitHub.
-  # base_url: https://ousia-auth.TU-CUENTA.workers.dev
+  # Inicio de sesión con el botón de GitHub: servicio en Cloudflare
+  # Workers con Sveltia CMS Authenticator (ver README, «Panel de contenido»)
+  base_url: https://ousia-auth.enzoromanal.workers.dev
 
 site_url: https://ousia.lat
 display_url: https://ousia.lat

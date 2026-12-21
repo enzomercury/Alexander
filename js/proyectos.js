@@ -251,6 +251,7 @@ window.PROYECTOS = [
    y agregá una línea { nombre, imagen }. «nota» es opcional.
    ========================================================= */
 window.LOGOS = [
+  { nombre: "Román Odontología", imagen: L + "roman-odontologia.webp" },
   { nombre: "Kora de Dragón", imagen: L + "kora-de-dragon.webp" },
   { nombre: "Amora indumentaria", imagen: L + "amora.webp" },
   { nombre: "señalARTE", imagen: L + "senalarte.webp" },

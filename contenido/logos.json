@@ -1,0 +1,64 @@
+{
+  "logos": [
+    {
+      "nombre": "Román Odontología",
+      "imagen": "/assets/img/logos/roman-odontologia.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "Kora de Dragón",
+      "imagen": "/assets/img/logos/kora-de-dragon.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "Amora indumentaria",
+      "imagen": "/assets/img/logos/amora.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "señalARTE",
+      "imagen": "/assets/img/logos/senalarte.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "Oasis",
+      "imagen": "/assets/img/logos/oasis.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "Rival",
+      "imagen": "/assets/img/logos/rival.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "COA Artigas",
+      "imagen": "/assets/img/logos/coa-artigas.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "Vista Cadiao",
+      "imagen": "/assets/img/logos/vista-cadiao.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "ER Desarrollo web",
+      "imagen": "/assets/img/logos/er-desarrollo-web.webp",
+      "nota": "",
+      "nota_pt": ""
+    },
+    {
+      "nombre": "Starbucks",
+      "imagen": "/assets/img/logos/starbucks-concepto.webp",
+      "nota": "Rediseño conceptual, no oficial",
+      "nota_pt": "Redesign conceitual, não oficial"
+    }
+  ]
+}

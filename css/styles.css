@@ -550,3 +550,51 @@ section{position:relative}
 .faq-item[open] .chev{transform:translateY(2px) rotate(-135deg)}
 .faq-item p{margin:0;padding:0 20px 18px;font-size:15.5px;color:#4a4652;max-width:70ch}
 @media(max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* =========================================================
+   CONTENIDO CARGADO DESDE EL PANEL (ousia.lat/admin)
+   ========================================================= */
+/* temas de colección */
+.col-menta{--bg:#1f4a3d;--acc:#87cab3;--accInk:#0b0807;--glow:rgba(135,202,179,.35)}
+.col-grafito{--bg:#1b1b1f;--acc:#dadada;--accInk:#0a0a0b;--glow:rgba(218,218,218,.18)}
+.col-azul{--bg:#14213d;--acc:#7cc4ff;--accInk:#06101f;--glow:rgba(124,196,255,.32)}
+.col-terracota{--bg:#4a2018;--acc:#f2a477;--accInk:#1c0905;--glow:rgba(242,164,119,.32)}
+.col-menta,.col-grafito,.col-azul,.col-terracota,.col[style*="--bg"]{background:radial-gradient(ellipse 55% 70% at 100% 0%,var(--glow),transparent 70%),radial-gradient(ellipse 40% 60% at 0% 100%,rgba(0,0,0,.25),transparent 70%),var(--bg)}
+
+/* videos: ícono ▶ sobre miniaturas */
+.play{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(91,63,166,.55),#0f0d14 75%)}
+img+.play{background:rgba(0,0,0,.25)}
+.play::before{content:"";width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%235b3fa6'/%3E%3C/svg%3E") 55% 50%/26px no-repeat;box-shadow:0 10px 30px -6px rgba(0,0,0,.6)}
+.page-thumb .play,.xs-tile .play,.xs-slide .play{pointer-events:none}
+.lb-thumbs button.is-video{background-color:#2a1f45;position:relative}
+.lb-thumbs button.is-video::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000}
+.lb-media{width:min(100%,calc((100svh - 230px) * 16 / 9));aspect-ratio:16/9;max-height:calc(100svh - 230px);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 40px 80px -20px #000}
+.lb-media iframe,.lb-media video,.xs-player iframe,.xs-player video{display:block;width:100%;height:100%;border:0;background:#000}
+
+/* secciones nuevas */
+.xs{background:var(--black);color:#fff;padding:clamp(70px,9vw,120px) 0;background-image:radial-gradient(ellipse 45% 50% at 90% 10%,rgba(91,63,166,.32),transparent 70%),radial-gradient(ellipse 35% 45% at 5% 95%,rgba(98,195,50,.12),transparent 70%)}
+.xs .sec-head p{color:rgba(255,255,255,.7);max-width:52ch}
+.xs-txt{max-width:68ch;color:rgba(255,255,255,.82);font-size:clamp(16px,1.25vw,18px);line-height:1.65}
+.xs-txt p{margin:0 0 1em}
+.xs-txt .btn,.xs-below .btn{margin-top:8px}
+.xs-below{margin-top:28px}
+.xs-tile,.xs-slide{position:relative;display:block;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#1b1824;box-shadow:0 30px 50px -28px #000,0 0 0 1px rgba(255,255,255,.07);transition:transform .5s var(--ease),box-shadow .5s}
+.xs-tile img,.xs-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.xs-tile:hover,.xs-slide:hover{transform:translateY(-6px);box-shadow:0 40px 60px -28px #000,0 0 0 2px var(--green)}
+.xs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px;margin-top:8px}
+.xs-grid .xs-tile{aspect-ratio:4/3}
+.xs-split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.xs-split.solo{grid-template-columns:1fr}
+.xs-fig .xs-tile{aspect-ratio:4/3;transform:perspective(900px) rotateY(-6deg);box-shadow:30px 40px 70px -30px #000,0 0 0 1px rgba(255,255,255,.08)}
+.xs-fig .xs-tile:hover{transform:perspective(900px) rotateY(0) translateY(-6px)}
+.xs-player{aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 50px 90px -40px #000,0 0 0 1px rgba(255,255,255,.08)}
+.xs-player video{object-fit:contain}
+.xs-car{position:relative;display:flex;align-items:center;gap:12px}
+.xs-track{flex:1;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 2px 20px}
+.xs-track::-webkit-scrollbar{display:none}
+.xs-slide{flex:0 0 min(420px,78vw);aspect-ratio:4/5;scroll-snap-align:start}
+@media (max-width:760px){
+  .xs-split{grid-template-columns:1fr}
+  .xs-car .round{display:none}
+  .xs-fig .xs-tile{transform:none}
+}

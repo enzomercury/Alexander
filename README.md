@@ -12,47 +12,53 @@ python3 -m http.server 8000
 
 ## Estructura
 
-- `index.html`: secciones (carga, inicio, sobre mí, proyectos, caso Ousia, servicios, contacto).
+- `index.html`: secciones fijas (carga, inicio, sobre mí, proyectos, caso Ousia, servicios, opiniones, preguntas, contacto).
+- `contenido/*.json`: **todo lo que Alexander edita desde el panel**: colecciones y trabajos, logos, secciones nuevas, opiniones y datos de contacto.
+- `admin/`: el panel de contenido (Sveltia CMS) en `ousia.lat/admin`. Su configuración está en `admin/config.yml`.
+- `js/proyectos.js`: lee `contenido/*.json` y elige el idioma (los campos `*_pt` se usan en `/pt/`).
+- `js/main.js`: interacción (pantalla de carga, colecciones, visor con imágenes y videos, secciones nuevas, escena 3D).
 - `css/styles.css`: estilos, paleta y efectos 3D.
-- `js/proyectos.js`: **datos del portafolio y contacto**. Es el único archivo que hay que tocar para sumar trabajos.
-- `js/main.js`: interacción (pantalla de carga, filtros, visor, escena 3D).
-- `assets/img/brand/`: logo, isotipo y Conrado recortados del manual.
-- `assets/img/portfolio/`: láminas y recortes del PDF.
+- `assets/img/`: imágenes. Lo que se sube desde el panel queda en la raíz de esta carpeta.
 
-## Colecciones
+## Panel de contenido (ousia.lat/admin)
 
-Los trabajos se agrupan por marca en `COLECCIONES` (arriba de `PROYECTOS` en `js/proyectos.js`). Cada colección aparece cerrada y se despliega con su botón. Para sumar una marca nueva, agregá una colección y usá su `id` en el campo `coleccion` de sus proyectos. Si tiene un solo proyecto, al desplegarla se ven directamente sus láminas.
+Alexander suma y edita trabajos, colecciones, logos, secciones, opiniones y contacto sin tocar código. Cada vez que publica, el panel guarda el cambio como un commit en `main` y GitHub Pages actualiza la web en uno o dos minutos. Todo queda en el historial y se puede deshacer. La guía para Alexander está en `GUIA-PANEL.md`.
 
-## Agregar un proyecto
+### Puesta en marcha (una sola vez)
 
-1. Copiá las imágenes a `assets/img/portfolio/`.
-2. En `js/proyectos.js`, sumá un objeto al final de `PROYECTOS` con su `coleccion` (hay un ejemplo comentado).
-3. Si la categoría es nueva, aparece sola como filtro. `destacado: true` hace la tarjeta más grande.
+1. **Servicio de inicio de sesión.** Desplegar [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) en Cloudflare Workers (plan gratis), siguiendo su README. Queda una dirección del tipo `https://ousia-auth.TU-CUENTA.workers.dev`.
+2. **OAuth App de GitHub.** En GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*. Homepage: `https://ousia.lat`. Callback: la dirección del paso 1 terminada en `/callback`. Copiar el *Client ID* y generar un *Client secret*, y cargarlos en el Worker como indica el README de sveltia-cms-auth (con `ALLOWED_DOMAINS` = `ousia.lat`).
+3. **Conectar el panel.** En `admin/config.yml`, descomentar `base_url` y poner la dirección del paso 1.
+4. **Invitar a Alexander.** En el repositorio: *Settings → Collaborators → Add people*. Él acepta la invitación desde su correo.
 
-## Agregar un logo al carrusel
+Mientras no esté el paso 1, el dueño del repositorio puede entrar con *Sign In Using Access Token* y un token *fine-grained* con permiso **Contents: Read and write** solo sobre este repositorio.
 
-Copiá la imagen (fondo blanco) a `assets/img/logos/` y sumá una línea en `LOGOS`, al final de `js/proyectos.js`.
+### Límites
 
-## Opiniones de clientes
+- Imágenes: se convierten a WebP y se achican (máx. 2400 px) al subirlas.
+- Videos: hasta 25 MB por archivo. Para videos largos, usar un enlace de YouTube o Vimeo (se ve dentro de la web).
+- GitHub Pages recomienda que el sitio entero no pase de 1 GB.
+- Las secciones fijas (inicio, sobre mí, caso, servicios, preguntas) se editan en `index.html`.
 
-Están en `OPINIONES`, al final de `js/proyectos.js`. Son versiones resumidas de las originales.
+## Cómo verlo en tu computadora
 
-## Contacto
+```bash
+python3 -m http.server 8000
+```
 
-Correo, WhatsApp e Instagram se configuran en `OUSIA_CONFIG`, arriba de `js/proyectos.js`. El formulario deja elegir entre enviar por WhatsApp (abre el chat con el mensaje armado) o por correo.
+y abrí `http://localhost:8000` (el contenido se carga desde `contenido/`, así que abrir `index.html` con doble clic no alcanza).
+
+## Al publicar cambios en el código
+
+En `index.html`, los archivos CSS y JS llevan `?v=...`. Cambiá ese número cada vez que publiques cambios de código para que los navegadores no muestren una versión vieja guardada. Lo que se publica desde el panel no lo necesita.
 
 Desarrollado por [erdevs.com](https://erdevs.com).
 
-## Al publicar cambios
-
-En `index.html`, los archivos CSS y JS llevan `?v=...`. Cambiá ese número cada vez que publiques para que los navegadores no muestren una versión vieja guardada.
-
 ## Buscadores e IA
 
-- `index.html` tiene título y descripción con «diseño gráfico», «branding», «Ciudad de la Costa» y «Uruguay», datos estructurados (schema.org: estudio, persona, servicios y preguntas frecuentes) y una sección visible de preguntas frecuentes. Si cambiás las preguntas, cambialas también en el bloque `application/ld+json`.
+- La cabecera para buscadores (título, descripción, datos estructurados schema.org) y las preguntas frecuentes se escriben desde `tools/idiomas.py`, en los dos idiomas.
 - `robots.txt` permite buscadores y asistentes de IA, y apunta al `sitemap.xml`.
-- `llms.txt` resume el estudio en texto simple para asistentes de IA. Actualizalo cuando sumes trabajos o servicios.
-- Al publicar cambios grandes, actualizá `lastmod` en `sitemap.xml`.
+- `llms.txt` y `sitemap.xml` también los escribe `tools/idiomas.py`.
 
 ## Versión en portugués (ousia.lat/pt/)
 
@@ -66,5 +72,5 @@ En `index.html`, los archivos CSS y JS llevan `?v=...`. Cambiá ese número cada
   Ese script regenera `pt/index.html`, la cabecera para buscadores de las dos versiones (título, descripción, datos estructurados, verificación de Google Search Console y Bing), las preguntas frecuentes, `sitemap.xml` y `llms.txt`.
 - Si cambiás un texto de `index.html`, agregá su traducción en la lista `TEXTOS` de `tools/idiomas.py`. Si te olvidás, el script avisa qué texto no encontró y no escribe nada.
 - Textos que arma el JavaScript: en `js/main.js`, con la forma `tx("español", "português")`.
-- Trabajos, colecciones, logos y opiniones: en `js/proyectos.js`, campo `pt` de cada uno. Si un trabajo nuevo no tiene `pt`, en la versión portuguesa aparece en español.
+- Trabajos, colecciones, logos, secciones y opiniones: desde el panel, en los campos «en portugués». Si quedan vacíos, en la versión portuguesa aparece el texto en español.
 - Ubicaciones: Ciudad de la Costa (Canelones) y Artigas. Se editan en `tools/idiomas.py` (`DIRECCIONES`, `ZONAS` y los textos de cada idioma).

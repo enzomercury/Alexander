@@ -1,0 +1,223 @@
+# =========================================================
+# PANEL DE CONTENIDO DE OUSIA · ousia.lat/admin
+# Sveltia CMS (https://sveltiacms.app). Cada vez que se publica
+# algo desde el panel, queda guardado como un cambio (commit)
+# en GitHub y la web se actualiza sola en uno o dos minutos.
+# =========================================================
+
+backend:
+  name: github
+  repo: enzomercury/Alexander
+  branch: main
+  # Inicio de sesión con el botón de GitHub: va la dirección del
+  # servicio de Cloudflare (ver README, «Panel de contenido»).
+  # Mientras no esté, se entra con un token de acceso de GitHub.
+  # base_url: https://ousia-auth.TU-CUENTA.workers.dev
+
+site_url: https://ousia.lat
+display_url: https://ousia.lat
+logo:
+  src: /assets/img/brand/icon-512.png
+
+# Las imágenes y videos subidos quedan en assets/img
+media_folder: assets/img
+public_folder: /assets/img
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400 # 25 MB
+      slugify_filename: true
+      # las fotos se convierten a WebP y se achican al subirlas
+      transformations:
+        jpeg: { format: webp, quality: 85, width: 2400, height: 2400 }
+        png: { format: webp, quality: 88, width: 2400, height: 2400 }
+        heic: { format: webp, quality: 85, width: 2400, height: 2400 }
+        webp: { quality: 85, width: 2400, height: 2400 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------------------------------------------------
+  - name: trabajos
+    label: Colecciones y trabajos
+    description: Cada colección es una marca o un cliente, y adentro van sus trabajos. Arrastrá para cambiar el orden.
+    icon: work
+    files:
+      - name: colecciones
+        label: Colecciones y trabajos
+        file: contenido/colecciones.json
+        fields:
+          - name: colecciones
+            label: Colecciones
+            label_singular: colección
+            widget: list
+            collapsed: true
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: titulo, label: Nombre de la colección, widget: string, hint: "La marca o el cliente. Ej.: Román Odontología" }
+              - { name: titulo_pt, label: Nombre en portugués, widget: string, required: false, hint: "Opcional. Si queda vacío, en la versión en portugués se usa el nombre en español." }
+              - { name: subtitulo, label: Subtítulo, widget: string, required: false, hint: "Ej.: Manual de identidad visual · 2026" }
+              - { name: subtitulo_pt, label: Subtítulo en portugués, widget: string, required: false }
+              - { name: descripcion, label: Descripción, widget: text, required: false }
+              - { name: descripcion_pt, label: Descripción en portugués, widget: text, required: false }
+              - { name: portada, label: Portada de la colección, widget: image, required: false, hint: "Si no elegís una, se usa la del primer trabajo." }
+              - name: tema
+                label: Colores de la tarjeta
+                widget: select
+                default: violeta
+                options:
+                  - { label: "Violeta (Ousia)", value: violeta }
+                  - { label: "Verde menta", value: menta }
+                  - { label: "Grafito", value: grafito }
+                  - { label: "Azul", value: azul }
+                  - { label: "Terracota", value: terracota }
+              - { name: color_fondo, label: Color de fondo propio, widget: color, required: false, hint: "Opcional: reemplaza el fondo del tema, por ejemplo con el color de la marca del cliente." }
+              - { name: color_acento, label: Color de acento propio, widget: color, required: false, hint: "Opcional: botón y brillo." }
+              - name: trabajos
+                label: Trabajos de esta colección
+                label_singular: trabajo
+                widget: list
+                collapsed: true
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: titulo_pt, label: Título en portugués, widget: string, required: false }
+                  - name: categoria
+                    label: Categoría
+                    widget: select
+                    default: Branding
+                    options: [Branding, Ilustración, Indumentaria, Publicidad, Editorial, Espacios, Producto, Packaging, Redes sociales, Fotografía, Video, Animación, Web, Otro]
+                  - { name: anio, label: Año, widget: number, value_type: int, required: false }
+                  - { name: destacado, label: Destacado, widget: boolean, default: false, hint: "La tarjeta se muestra más grande." }
+                  - { name: portada, label: Imagen de la tarjeta, widget: image, required: false, hint: "Si no elegís una, se usa la primera de la galería." }
+                  - { name: resumen, label: Descripción, widget: text, required: false }
+                  - { name: resumen_pt, label: Descripción en portugués, widget: text, required: false }
+                  - { name: imagenes, label: Galería de imágenes, widget: image, multiple: true, required: false, hint: "Podés elegir varias a la vez. Se convierten a WebP solas." }
+                  - name: videos
+                    label: Videos
+                    widget: file
+                    multiple: true
+                    required: false
+                    accept: "video/mp4,video/webm,video/quicktime"
+                    hint: "Un MP4 corto (hasta 25 MB) o, para videos largos, pegá el enlace de YouTube o Vimeo con la opción de URL."
+
+  # ---------------------------------------------------------
+  - name: logos
+    label: Logos
+    description: El carrusel de la sección Logotipos.
+    icon: interests
+    files:
+      - name: logos
+        label: Logos
+        file: contenido/logos.json
+        fields:
+          - name: logos
+            label: Logos
+            label_singular: logo
+            widget: list
+            collapsed: true
+            summary: "{{fields.nombre}}"
+            fields:
+              - { name: nombre, label: Nombre de la marca, widget: string }
+              - { name: imagen, label: Logo, widget: image, hint: "Mejor sobre fondo blanco, con poco margen alrededor." }
+              - { name: nota, label: Nota, widget: string, required: false, hint: "Opcional. Ej.: Rediseño conceptual, no oficial" }
+              - { name: nota_pt, label: Nota en portugués, widget: string, required: false }
+
+  # ---------------------------------------------------------
+  - name: secciones
+    label: Secciones nuevas
+    description: Secciones extra de la página (galería, carrusel, texto con imagen o video). Elegís dónde aparecen.
+    icon: dashboard_customize
+    files:
+      - name: secciones
+        label: Secciones nuevas
+        file: contenido/secciones.json
+        fields:
+          - name: secciones
+            label: Secciones
+            label_singular: sección
+            widget: list
+            collapsed: true
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: titulo_pt, label: Título en portugués, widget: string, required: false }
+              - { name: subtitulo, label: Bajada, widget: string, required: false, hint: "Una frase corta debajo o al lado del título." }
+              - { name: subtitulo_pt, label: Bajada en portugués, widget: string, required: false }
+              - name: tipo
+                label: Tipo de sección
+                widget: select
+                default: galeria
+                options:
+                  - { label: "Galería (grilla de imágenes y videos)", value: galeria }
+                  - { label: "Carrusel (deslizable)", value: carrusel }
+                  - { label: "Texto con imagen", value: texto }
+                  - { label: "Video destacado", value: video }
+              - name: posicion
+                label: Dónde aparece
+                widget: select
+                default: despues-proyectos
+                options:
+                  - { label: "Después de Proyectos", value: despues-proyectos }
+                  - { label: "Después del Caso Ousia", value: despues-caso }
+                  - { label: "Después de Servicios", value: despues-servicios }
+                  - { label: "Antes de Contacto", value: antes-contacto }
+              - { name: en_menu, label: Mostrar en el menú de arriba, widget: boolean, default: false }
+              - { name: visible, label: Visible en la web, widget: boolean, default: true, hint: "Apagalo para ocultarla sin borrarla." }
+              - { name: texto, label: Texto, widget: text, required: false, hint: "Dejá una línea en blanco entre párrafos." }
+              - { name: texto_pt, label: Texto en portugués, widget: text, required: false }
+              - { name: imagenes, label: Imágenes, widget: image, multiple: true, required: false }
+              - name: videos
+                label: Videos
+                widget: file
+                multiple: true
+                required: false
+                accept: "video/mp4,video/webm,video/quicktime"
+                hint: "Un MP4 corto (hasta 25 MB) o el enlace de YouTube o Vimeo con la opción de URL."
+              - { name: boton_texto, label: Texto del botón, widget: string, required: false, hint: "Opcional. Ej.: Pedí tu presupuesto" }
+              - { name: boton_texto_pt, label: Texto del botón en portugués, widget: string, required: false }
+              - { name: boton_enlace, label: Enlace del botón, widget: string, required: false, hint: "Ej.: #contacto, o una dirección completa https://..." }
+
+  # ---------------------------------------------------------
+  - name: opiniones
+    label: Opiniones de clientes
+    icon: format_quote
+    files:
+      - name: opiniones
+        label: Opiniones de clientes
+        file: contenido/opiniones.json
+        fields:
+          - name: opiniones
+            label: Opiniones
+            label_singular: opinión
+            widget: list
+            collapsed: true
+            summary: "{{fields.nombre}}"
+            fields:
+              - { name: texto, label: Opinión, widget: text, hint: "Corta: una o dos frases." }
+              - { name: texto_pt, label: Opinión en portugués, widget: text, required: false }
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: rol, label: Quién es, widget: string, required: false, hint: "Ej.: Fundador de emprendimiento local" }
+              - { name: rol_pt, label: Quién es (en portugués), widget: string, required: false }
+
+  # ---------------------------------------------------------
+  - name: ajustes
+    label: Contacto
+    icon: contact_mail
+    files:
+      - name: ajustes
+        label: Datos de contacto
+        file: contenido/ajustes.json
+        fields:
+          - { name: email, label: Correo, widget: string }
+          - { name: whatsapp, label: WhatsApp, widget: string, hint: "Con código de país y sin el 0. Ej.: 59892705850" }
+          - name: instagram
+            label: Instagram
+            label_singular: cuenta
+            widget: list
+            summary: "@{{fields.usuario}}"
+            fields:
+              - { name: usuario, label: Usuario, widget: string, hint: "Sin la @" }
+              - { name: etiqueta, label: De quién es, widget: string, required: false }

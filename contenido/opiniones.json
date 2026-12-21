@@ -1,0 +1,25 @@
+{
+  "opiniones": [
+    {
+      "texto": "Trabajar con Alexander fue un antes y un después para nuestra marca. Captó perfectamente la esencia que buscábamos transmitir.",
+      "texto_pt": "Trabalhar com o Alexander foi um divisor de águas para a nossa marca. Ele captou perfeitamente a essência que queríamos transmitir.",
+      "nombre": "Martín Cáceres",
+      "rol": "Fundador de emprendimiento local",
+      "rol_pt": "Fundador de negócio local"
+    },
+    {
+      "texto": "El proceso de rebranding con OUSIA fue impecable. Hoy nuestra empresa luce moderna, sólida y comunica exactamente lo que somos.",
+      "texto_pt": "O processo de rebranding com a OUSIA foi impecável. Hoje nossa empresa parece moderna, sólida e comunica exatamente o que somos.",
+      "nombre": "Valentina Suárez",
+      "rol": "Directora de proyecto editorial",
+      "rol_pt": "Diretora de projeto editorial"
+    },
+    {
+      "texto": "Destaco muchísimo la creatividad y la seriedad en los plazos de entrega. Nos ayudó a diferenciarnos por completo en el mercado.",
+      "texto_pt": "Destaco muito a criatividade e a seriedade nos prazos de entrega. Ele nos ajudou a nos diferenciar completamente no mercado.",
+      "nombre": "Joaquín Pérez",
+      "rol": "Emprendedor y diseñador de servicios",
+      "rol_pt": "Empreendedor e designer de serviços"
+    }
+  ]
+}

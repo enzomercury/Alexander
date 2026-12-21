@@ -1,0 +1,274 @@
+{
+  "colecciones": [
+    {
+      "titulo": "Ousia",
+      "titulo_pt": "",
+      "subtitulo": "Manual de marca y aplicaciones · 2025",
+      "subtitulo_pt": "Manual de marca e aplicações · 2025",
+      "descripcion": "La identidad completa del estudio: logotipo, Conrado, paleta, patrones, papelería, indumentaria, campaña, editorial, señalética, ploteo y más.",
+      "descripcion_pt": "A identidade completa do estúdio: logotipo, Conrado, paleta, padrões, papelaria, vestuário, campanha, editorial, sinalização, envelopamento e muito mais.",
+      "portada": "/assets/img/portfolio/ousia-08.webp",
+      "tema": "violeta",
+      "trabajos": [
+        {
+          "titulo": "Identidad Ousia",
+          "titulo_pt": "Identidade Ousia",
+          "categoria": "Branding",
+          "anio": 2025,
+          "destacado": true,
+          "portada": "/assets/img/portfolio/ousia-08.webp",
+          "resumen": "Manual de marca completo para Ousia, estudio creativo de diseño gráfico e indumentaria. Un logotipo que une el tentáculo de un pulpo con las espirales del cosmos: el océano y el universo en un solo trazo.",
+          "resumen_pt": "Manual de marca completo para a Ousia, estúdio criativo de design gráfico e vestuário. Um logotipo que une o tentáculo de um polvo às espirais do cosmos: o oceano e o universo em um só traço.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-01.webp",
+            "/assets/img/portfolio/ousia-02.webp",
+            "/assets/img/portfolio/ousia-07.webp",
+            "/assets/img/portfolio/ousia-08.webp",
+            "/assets/img/portfolio/ousia-03.webp",
+            "/assets/img/portfolio/ousia-04.webp",
+            "/assets/img/portfolio/ousia-05.webp",
+            "/assets/img/portfolio/ousia-06.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Conrado, guía de lo invisible",
+          "titulo_pt": "Conrado, guia do invisível",
+          "categoria": "Ilustración",
+          "anio": 2025,
+          "destacado": true,
+          "portada": "/assets/img/portfolio/conrado-ficha.webp",
+          "resumen": "La mascota de la marca: un pulpo inteligente, estratega y adaptable que observa, aprende y transforma. Ficha de personaje, huella digital y familia de ilustraciones en violeta, verde y gris.",
+          "resumen_pt": "O mascote da marca: um polvo inteligente, estrategista e adaptável que observa, aprende e transforma. Ficha de personagem, impressão digital e família de ilustrações em violeta, verde e cinza.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-10.webp",
+            "/assets/img/portfolio/ousia-12.webp",
+            "/assets/img/portfolio/ilustraciones.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Paleta y tipografía",
+          "titulo_pt": "Paleta e tipografia",
+          "categoria": "Branding",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/tentaculo.webp",
+          "resumen": "Violeta para el misterio y la creatividad, verde para la tensión armónica, gris para el descanso visual. Tipografías Estrella, Monument y Calibri.",
+          "resumen_pt": "Violeta para o mistério e a criatividade, verde para a tensão harmônica, cinza para o descanso visual. Tipografias Estrella, Monument e Calibri.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-11.webp",
+            "/assets/img/portfolio/ousia-09.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Patrones digitales y manuales",
+          "titulo_pt": "Padrões digitais e manuais",
+          "categoria": "Ilustración",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/ousia-14.webp",
+          "resumen": "Patrones repetitivos con el pulpo, el cohete y el isotipo, y un patrón manual hecho con sellos de espuma y tinta china que simulan huellas de pulpo, escaneado y digitalizado.",
+          "resumen_pt": "Padrões repetitivos com o polvo, o foguete e o símbolo, e um padrão manual feito com carimbos de espuma e nanquim que simulam marcas de polvo, escaneado e digitalizado.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-13.webp",
+            "/assets/img/portfolio/ousia-14.webp",
+            "/assets/img/portfolio/ousia-25.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Papelería corporativa",
+          "titulo_pt": "Papelaria corporativa",
+          "categoria": "Branding",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/papeleria.webp",
+          "resumen": "Tarjetas, hojas membretadas, sobres y carpetas que llevan el sistema gráfico de Ousia a cada pieza impresa.",
+          "resumen_pt": "Cartões, papéis timbrados, envelopes e pastas que levam o sistema gráfico da Ousia a cada peça impressa.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-15.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Colección El Despegue",
+          "titulo_pt": "Coleção El Despegue",
+          "categoria": "Indumentaria",
+          "anio": 2025,
+          "destacado": true,
+          "portada": "/assets/img/portfolio/remera-modelo.webp",
+          "resumen": "Primera colección de Ousia: remera oversize 100 % algodón hecha en Uruguay, con ficha técnica, colores disponibles y etiquetas colgantes.",
+          "resumen_pt": "Primeira coleção da Ousia: camiseta oversize 100 % algodão feita no Uruguai, com ficha técnica, cores disponíveis e etiquetas.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-22.webp",
+            "/assets/img/portfolio/ousia-21.webp",
+            "/assets/img/portfolio/ousia-23.webp",
+            "/assets/img/portfolio/ousia-24.webp",
+            "/assets/img/portfolio/etiquetas.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Campaña Edición Limitada",
+          "titulo_pt": "Campanha Edição Limitada",
+          "categoria": "Publicidad",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/cartel-poster.webp",
+          "resumen": "Cartelería y banners colgantes para el lanzamiento de El Despegue, del póster al exhibidor rodante.",
+          "resumen_pt": "Cartazes e banners suspensos para o lançamento de El Despegue, do pôster ao expositor com rodas.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-26.webp",
+            "/assets/img/portfolio/ousia-27.webp",
+            "/assets/img/portfolio/ousia-28.webp",
+            "/assets/img/portfolio/banners.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Revista Ousia",
+          "titulo_pt": "Revista Ousia",
+          "categoria": "Editorial",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/revistas.webp",
+          "resumen": "Diseño editorial de una revista sobre marketing, storytelling y diseño con IA, con la colección El Despegue en portada.",
+          "resumen_pt": "Design editorial de uma revista sobre marketing, storytelling e design com IA, com a coleção El Despegue na capa.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-29.webp",
+            "/assets/img/portfolio/ousia-30.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Señalética corporativa",
+          "titulo_pt": "Sinalização corporativa",
+          "categoria": "Espacios",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/senal-reunion.webp",
+          "resumen": "Familia de pictogramas y sistema de señales para orientar dentro del estudio: zona de creatividad, sala de reunión, terraza y más.",
+          "resumen_pt": "Família de pictogramas e sistema de placas para orientar dentro do estúdio: área de criatividade, sala de reunião, terraço e mais.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-17.webp",
+            "/assets/img/portfolio/ousia-18.webp",
+            "/assets/img/portfolio/ousia-19.webp",
+            "/assets/img/portfolio/ousia-20.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Fachada del estudio",
+          "titulo_pt": "Fachada do estúdio",
+          "categoria": "Espacios",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/ousia-16.webp",
+          "resumen": "La marca aplicada a la arquitectura: el isotipo como protagonista de la fachada.",
+          "resumen_pt": "A marca aplicada à arquitetura: o símbolo como protagonista da fachada.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-16.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Ploteo vehicular",
+          "titulo_pt": "Envelopamento de veículo",
+          "categoria": "Publicidad",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/jeep.webp",
+          "resumen": "Conrado abraza el vehículo: un ploteo en verde y violeta pensado para que la marca se mueva por la ciudad.",
+          "resumen_pt": "Conrado abraça o veículo: um envelopamento em verde e violeta pensado para a marca circular pela cidade.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-31.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Tu empresa necesita destacarse",
+          "titulo_pt": "Sua empresa precisa se destacar",
+          "categoria": "Publicidad",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/cartel-calle.webp",
+          "resumen": "Serie de carteles para vía pública: «No es solo diseño. Es esencia».",
+          "resumen_pt": "Série de cartazes para via pública: “Não é só design. É essência”.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-32.webp",
+            "/assets/img/portfolio/ousia-33.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Piezas y exhibidores",
+          "titulo_pt": "Peças e expositores",
+          "categoria": "Producto",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/ousia-34.webp",
+          "resumen": "Mini calendario 2026, llavero, imán, stickers y exhibidores para revista, producto y manual.",
+          "resumen_pt": "Minicalendário 2026, chaveiro, ímã, adesivos e expositores para revista, produto e manual.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-34.webp",
+            "/assets/img/portfolio/ousia-35.webp"
+          ],
+          "videos": []
+        },
+        {
+          "titulo": "Mockups en contexto",
+          "titulo_pt": "Mockups em contexto",
+          "categoria": "Indumentaria",
+          "anio": 2025,
+          "destacado": false,
+          "portada": "/assets/img/portfolio/surf.webp",
+          "resumen": "La marca fuera del papel: tabla de surf y remera frente al mar.",
+          "resumen_pt": "A marca fora do papel: prancha de surfe e camiseta diante do mar.",
+          "imagenes": [
+            "/assets/img/portfolio/ousia-36.webp",
+            "/assets/img/portfolio/surf.webp",
+            "/assets/img/portfolio/mar.webp"
+          ],
+          "videos": []
+        }
+      ]
+    },
+    {
+      "titulo": "Román Odontología",
+      "titulo_pt": "Román Odontologia",
+      "subtitulo": "Manual de identidad visual · 2026",
+      "subtitulo_pt": "Manual de identidade visual · 2026",
+      "descripcion": "Un símbolo que une nombre y especialidad: la R de Román dentro de la pieza dental y una órbita que sugiere cuidado. Paleta menta y verde profundo.",
+      "descripcion_pt": "Um símbolo que une nome e especialidade: o R de Román dentro do dente e uma órbita que sugere cuidado. Paleta menta e verde profundo.",
+      "portada": "/assets/img/roman/roman-01.webp",
+      "tema": "menta",
+      "trabajos": [
+        {
+          "titulo": "Román Odontología",
+          "titulo_pt": "Román Odontologia",
+          "categoria": "Branding",
+          "anio": 2026,
+          "destacado": true,
+          "portada": "/assets/img/roman/roman-01.webp",
+          "resumen": "Manual de identidad visual para una clínica odontológica. Un símbolo que une nombre y especialidad: la R de Román construida dentro de la pieza dental y una órbita que sugiere movimiento, protección y cuidado. Paleta menta y verde profundo, tipografía Montserrat, papelería y redes sociales.",
+          "resumen_pt": "Manual de identidade visual para uma clínica odontológica. Um símbolo que une nome e especialidade: o R de Román construído dentro do dente e uma órbita que sugere movimento, proteção e cuidado. Paleta menta e verde profundo, tipografia Montserrat, papelaria e redes sociais.",
+          "imagenes": [
+            "/assets/img/roman/roman-01.webp",
+            "/assets/img/roman/roman-02.webp",
+            "/assets/img/roman/roman-03.webp",
+            "/assets/img/roman/roman-04.webp",
+            "/assets/img/roman/roman-05.webp",
+            "/assets/img/roman/roman-06.webp",
+            "/assets/img/roman/roman-07.webp",
+            "/assets/img/roman/roman-08.webp",
+            "/assets/img/roman/roman-09.webp",
+            "/assets/img/roman/roman-10.webp"
+          ],
+          "videos": []
+        }
+      ]
+    }
+  ]
+}

@@ -17,8 +17,8 @@ Cómo funciona
   la lista TEXTOS de abajo. Si cambiás un texto en index.html, cambialo
   también acá; si el script no lo encuentra, avisa y no escribe nada.
 * Los textos que arma el JavaScript (servicios, valores, botones…) están
-  en js/main.js con tx("español", "português"), y los de los trabajos en
-  js/proyectos.js, en el campo «pt» de cada uno.
+  en js/main.js con tx("español", "português"). Los trabajos, logos,
+  secciones y opiniones se editan desde el panel (contenido/*.json).
 """
 import json
 import pathlib
@@ -29,8 +29,11 @@ U = "https://ousia.lat/"
 GOOGLE = "ewkQBEtqdVnZIGNc73QBjNN-OPn44yYFhSl9Qy3Ofc8"
 BING = "756943299EF6974773EAA4D18A27338E"
 # Contacto para buscadores (solo en los datos estructurados, no se ve en la página)
-EMAIL = "ousiadesign34@gmail.com"
-TELEFONO = "+598 92 705 850"
+_aj = json.loads((RAIZ / "contenido" / "ajustes.json").read_text(encoding="utf-8"))
+EMAIL = _aj.get("email", "")
+_wa = "".join(ch for ch in str(_aj.get("whatsapp", "")) if ch.isdigit())
+TELEFONO = f"+{_wa[:3]} {_wa[3:5]} {_wa[5:8]} {_wa[8:]}" if len(_wa) == 11 else "+" + _wa
+WA_URL = "https://wa.me/" + _wa
 HOY = "2026-12-20"
 
 # ----------------------------------------------------------------------
@@ -330,7 +333,7 @@ def ld_json(k):
          "address": DIRECCIONES, "areaServed": ZONAS, "availableLanguage": ["es", "pt"],
          "email": EMAIL, "telephone": TELEFONO,
          "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL,
-                          "telephone": TELEFONO, "url": "https://wa.me/59892705850",
+                          "telephone": TELEFONO, "url": WA_URL,
                           "areaServed": ["UY", "BR"], "availableLanguage": ["es", "pt"]},
          "founder": {"@id": U + "#alexander"}, "sameAs": ["https://www.instagram.com/ousia_design/"],
          "knowsAbout": d["knows"],

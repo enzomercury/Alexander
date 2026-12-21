@@ -1,4 +1,5 @@
-{
+// Espera a que js/proyectos.js cargue el contenido de contenido/*.json
+(window.OUSIA_LISTO || Promise.resolve()).catch(() => {}).then(() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -30,6 +31,30 @@
     wa: '<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>'
   };
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+
+  /* ---------------- imágenes y videos ---------------- */
+  // Una galería puede mezclar imágenes, videos subidos (mp4/webm) y enlaces de YouTube o Vimeo
+  const ytId = u => (String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/) || [])[1];
+  const vimeoId = u => (String(u).match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1];
+  const tipoMedio = u => (ytId(u) || vimeoId(u) ? "embed" : /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u) ? "video" : "imagen");
+  const miniatura = u => (tipoMedio(u) === "imagen" ? u : ytId(u) ? `https://i.ytimg.com/vi/${ytId(u)}/hqdefault.jpg` : "");
+  const reproductor = u => {
+    if (ytId(u)) return `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(u)}?rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    if (vimeoId(u)) return `<iframe src="https://player.vimeo.com/video/${vimeoId(u)}" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    return `<video src="${esc(u)}" controls playsinline preload="metadata"></video>`;
+  };
+  const cuenta = medios => {
+    const v = medios.filter(u => tipoMedio(u) !== "imagen").length, i = medios.length - v;
+    const partes = [];
+    if (i) partes.push(`${i} ${i === 1 ? tx("imagen", "imagem") : tx("imágenes", "imagens")}`);
+    if (v) partes.push(`${v} ${v === 1 ? tx("video", "vídeo") : tx("videos", "vídeos")}`);
+    return partes.join(" · ");
+  };
+  // miniatura para grillas: imagen, o recuadro con ▶ si es video
+  const miniHTML = u => {
+    const m = miniatura(u);
+    return (m ? `<img src="${esc(m)}" alt="" loading="lazy">` : "") + (tipoMedio(u) === "imagen" ? "" : '<i class="play" aria-hidden="true"></i>');
+  };
 
   /* ---------------- pantalla de carga ---------------- */
   const loader = $("#loader"), fill = $("#ld-fill"), num = $("#ld-num");
@@ -70,7 +95,7 @@
     burger.setAttribute("aria-expanded", open);
     menu.classList.toggle("open", open);
   });
-  $$("#menu a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
   let lastY = 0;
   addEventListener("scroll", () => {
     const y = scrollY;
@@ -110,13 +135,13 @@
   const colsBox = $("#colecciones");
   const cardHTML = (p, i, big) => `
       <button class="card${big ? " big" : ""}" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i, 8) * 60}ms" aria-label="Ver ${esc(p.titulo)}">
-        <div class="thumb"><img src="${esc(p.portada)}" alt="" loading="lazy"><span class="count">${p.imagenes.length} ${p.imagenes.length === 1 ? tx("imagen", "imagem") : tx("imágenes", "imagens")}</span></div>
+        <div class="thumb"><img src="${esc(p.portada)}" alt="" loading="lazy"><span class="count">${cuenta(p.imagenes)}</span></div>
         <div class="meta"><span class="tag">${esc(p.categoria)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p></div>
         <span class="glare"></span>
       </button>`;
   const pageHTML = (p, j) => `
       <button class="page-thumb" data-id="${esc(p.id)}" data-i="${j}" style="animation-delay:${Math.min(j, 10) * 50}ms" aria-label="${tx("Ver lámina", "Ver lâmina")} ${j + 1} de ${esc(p.titulo)}">
-        <img src="${esc(p.imagenes[j])}" alt="" loading="lazy"><span>${String(j + 1).padStart(2, "0")}</span>
+        ${miniHTML(p.imagenes[j])}<span>${String(j + 1).padStart(2, "0")}</span>
       </button>`;
   const tilt = el => {
     if (!finePointer || reduce) return;
@@ -130,13 +155,21 @@
     el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   };
 
+  const rgba = (hex, a) => { const m = String(hex).match(/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i); return m ? `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${a})` : ""; };
+  // colores elegidos en el panel (opcionales): reemplazan los del tema
+  const colorStyle = c => {
+    const v = [];
+    if (rgba(c.colorFondo, 1)) v.push(`--bg:${c.colorFondo}`);
+    if (rgba(c.colorAcento, 1)) v.push(`--acc:${c.colorAcento}`, `--glow:${rgba(c.colorAcento, 0.35)}`);
+    return v.length ? ` style="${esc(v.join(";"))}"` : "";
+  };
   colsBox.innerHTML = COLS.map(c => {
     const list = PROY.filter(p => p.coleccion === c.id);
     const single = list.length === 1;
     const n = single ? list[0].imagenes.length : list.length;
     const cats = [...new Set(list.map(p => p.categoria))];
     return `
-    <article class="col col-${esc(c.tema || "ousia")}" data-col="${esc(c.id)}">
+    <article class="col col-${esc(c.tema || "violeta")}" data-col="${esc(c.id)}"${colorStyle(c)}>
       <div class="col-head">
         <div class="col-cover"><img src="${esc(c.portada)}" alt="${tx("Portada de", "Capa de")} ${esc(c.titulo)}" loading="lazy"></div>
         <div class="col-txt">
@@ -203,13 +236,16 @@
   addEventListener("claude:export", e => e.detail?.setRows?.("#colecciones", PROY.map(p => ({ Colección: (COLS.find(c => c.id === p.coleccion) || {}).titulo || "", Proyecto: p.titulo, Categoría: p.categoria, Año: String(p.anio || ""), Descripción: p.resumen }))));
 
   /* ---------------- visor (lightbox) ---------------- */
-  const lb = $("#lightbox"), lbImg = $("#lbImg"), thumbs = $("#lbThumbs");
+  const lb = $("#lightbox"), lbImg = $("#lbImg"), lbMedia = $("#lbMedia"), thumbs = $("#lbThumbs");
   let proj = null, idx = 0, lastFocus = null;
   const show = i => {
     idx = (i + proj.imagenes.length) % proj.imagenes.length;
+    const src = proj.imagenes[idx], esImg = tipoMedio(src) === "imagen";
+    lbMedia.innerHTML = esImg ? "" : reproductor(src);
+    lbMedia.hidden = esImg; lbImg.hidden = !esImg;
     lbImg.style.opacity = 0;
     lbImg.onload = () => { lbImg.style.transition = "opacity .3s"; lbImg.style.opacity = 1; };
-    lbImg.src = proj.imagenes[idx];
+    if (esImg) lbImg.src = src;
     lbImg.alt = `${proj.titulo}, ${tx("imagen", "imagem")} ${idx + 1} de ${proj.imagenes.length}`;
     $$("button", thumbs).forEach((b, j) => b.setAttribute("aria-current", j === idx));
     const multi = proj.imagenes.length > 1;
@@ -219,9 +255,10 @@
     proj = typeof id === "object" ? id : PROY.find(p => p.id === id); if (!proj) return;
     lastFocus = document.activeElement;
     $("#lbCat").textContent = proj.categoria + (proj.anio ? " · " + proj.anio : "");
+    $("#lbCat").hidden = !$("#lbCat").textContent;
     $("#lbTitle").textContent = proj.titulo;
     $("#lbText").textContent = proj.resumen;
-    thumbs.innerHTML = proj.imagenes.map((src, j) => `<button style="background-image:url('${esc(src)}')" aria-label="${tx("Imagen", "Imagem")} ${j + 1}"></button>`).join("");
+    thumbs.innerHTML = proj.imagenes.map((src, j) => `<button style="background-image:url('${esc(miniatura(src))}')"${tipoMedio(src) === "imagen" ? "" : ' class="is-video"'} aria-label="${tx("Imagen", "Imagem")} ${j + 1}"></button>`).join("");
     thumbs.hidden = proj.imagenes.length < 2;
     $$("button", thumbs).forEach((b, j) => b.addEventListener("click", () => show(j)));
     lb.hidden = false;
@@ -230,7 +267,7 @@
     $(".lb-close", lb).focus();
   };
   const closeLB = () => {
-    lb.hidden = true; document.body.style.overflow = ""; lastFocus?.focus();
+    lb.hidden = true; lbMedia.innerHTML = ""; document.body.style.overflow = ""; lastFocus?.focus();
   };
   lb.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeLB(); });
   $("#lbPrev").addEventListener("click", () => show(idx - 1));
@@ -393,6 +430,7 @@
   const stopAuto = () => { clearInterval(auto); auto = null; };
   const startAuto = () => { if (!reduce && !auto) auto = setInterval(() => { if (lb.hidden) lGo(lIdx + 1); }, 3200); };
   const logosBox = $("#logotipos");
+  logosBox.hidden = !LOGOS.length;
   ["pointerenter", "focusin", "touchstart"].forEach(ev => logosBox.addEventListener(ev, stopAuto, { passive: true }));
   ["pointerleave", "focusout"].forEach(ev => logosBox.addEventListener(ev, startAuto));
   const visObs = new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? startAuto() : stopAuto()), { threshold: 0.3 });
@@ -407,6 +445,7 @@
     </figure>`;
   const qSet = OPIN.map(qCard).join("");
   // se repite el grupo para que la cinta no tenga cortes
+  $(".quotes").hidden = !OPIN.length;
   $("#qTrack").innerHTML = `<div class="q-group">${qSet}${qSet}</div><div class="q-group" aria-hidden="true">${qSet}${qSet}</div>`;
 
   /* ---------------- contacto ---------------- */
@@ -436,9 +475,47 @@
     }
   });
 
+  /* ---------------- secciones creadas desde el panel ---------------- */
+  const SECS = window.SECCIONES || [];
+  const parrafos = txt => txt ? txt.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("") : "";
+  const secHTML = s => {
+    const m = s.medios;
+    const cab = `<div class="sec-head reveal"><h2>${esc(s.titulo)}</h2>${s.subtitulo ? `<p>${esc(s.subtitulo)}</p>` : ""}</div>`;
+    const btn = s.boton && s.enlace ? `<a class="btn btn-green" href="${esc(s.enlace)}"${/^https?:/.test(s.enlace) ? ' target="_blank" rel="noopener"' : ""}>${esc(s.boton)}</a>` : "";
+    const tile = (u, j, cls) => `<button class="${cls}" data-i="${j}" aria-label="${tx("Ver", "Ver")} ${j + 1}">${miniHTML(u)}</button>`;
+    let cuerpo = "";
+    if (s.tipo === "texto") {
+      cuerpo = `<div class="xs-split${m.length ? "" : " solo"}"><div class="xs-txt reveal">${parrafos(s.texto)}${btn}</div>${m.length ? `<div class="xs-fig reveal">${tile(m[0], 0, "xs-tile")}</div>` : ""}</div>`;
+    } else if (s.tipo === "video") {
+      cuerpo = `${m.length ? `<div class="xs-player reveal">${reproductor(m[0])}</div>` : ""}${s.texto || btn ? `<div class="xs-txt xs-below reveal">${parrafos(s.texto)}${btn}</div>` : ""}`;
+    } else if (s.tipo === "carrusel") {
+      cuerpo = `${s.texto ? `<div class="xs-txt reveal">${parrafos(s.texto)}</div>` : ""}
+        <div class="xs-car"><button class="round dark xs-prev" aria-label="${tx("Anterior", "Anterior")}">←</button>
+        <div class="xs-track" tabindex="0">${m.map((u, j) => tile(u, j, "xs-slide")).join("")}</div>
+        <button class="round dark xs-next" aria-label="${tx("Siguiente", "Próximo")}">→</button></div>${btn ? `<div class="xs-below">${btn}</div>` : ""}`;
+    } else {
+      cuerpo = `${s.texto ? `<div class="xs-txt reveal">${parrafos(s.texto)}</div>` : ""}<div class="xs-grid">${m.map((u, j) => tile(u, j, "xs-tile reveal")).join("")}</div>${btn ? `<div class="xs-below">${btn}</div>` : ""}`;
+    }
+    return `<section id="${esc(s.id)}" class="xs xs-${esc(s.tipo)}"><div class="wrap">${cab}${cuerpo}</div></section>`;
+  };
+  SECS.forEach(s => {
+    const lugar = $(`.extra[data-pos="${s.posicion}"]`) || $('.extra[data-pos="despues-proyectos"]');
+    lugar.insertAdjacentHTML("beforeend", secHTML(s));
+    const el = lugar.lastElementChild;
+    const galeria = { id: s.id, titulo: s.titulo, categoria: "", resumen: s.texto, imagenes: s.medios };
+    $$("[data-i]", el).forEach(b => b.addEventListener("click", () => openLB(galeria, +b.dataset.i)));
+    const tr = $(".xs-track", el);
+    if (tr) {
+      const paso = d => tr.scrollBy({ left: d * tr.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
+      $(".xs-prev", el).addEventListener("click", () => paso(-1));
+      $(".xs-next", el).addEventListener("click", () => paso(1));
+    }
+    if (s.menu) $("#menu .nav-cta").insertAdjacentHTML("beforebegin", `<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`);
+  });
+
   /* ---------------- aparición al hacer scroll ---------------- */
   const revObs = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
   }), { threshold: 0.15 });
   $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; revObs.observe(el); });
-}
+});

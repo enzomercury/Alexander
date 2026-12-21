@@ -26,8 +26,8 @@ Alexander suma y edita trabajos, colecciones, logos, secciones, opiniones y cont
 
 ### Puesta en marcha (una sola vez)
 
-1. **Servicio de inicio de sesión.** Desplegar [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) en Cloudflare Workers (plan gratis), siguiendo su README. Queda una dirección del tipo `https://ousia-auth.TU-CUENTA.workers.dev`.
-2. **OAuth App de GitHub.** En GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*. Homepage: `https://ousia.lat`. Callback: la dirección del paso 1 terminada en `/callback`. Copiar el *Client ID* y generar un *Client secret*, y cargarlos en el Worker como indica el README de sveltia-cms-auth (con `ALLOWED_DOMAINS` = `ousia.lat`).
+1. **Servicio de inicio de sesión.** Desplegar [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) en Cloudflare Workers (plan gratis) con su botón *Deploy to Cloudflare Workers*. Queda una dirección del tipo `https://sveltia-cms-auth.TU-SUBDOMINIO.workers.dev`.
+2. **GitHub App** (no OAuth App). Registrarla desde el enlace *Register new GitHub App* del README de sveltia-cms-auth, que deja casi todo completo. Redirect URI: la dirección del paso 1 terminada en `/callback`. Copiar el *Client ID*, generar un secreto en *Credentials → New secret* e instalar la app solo en este repositorio (*Install App → Only select repositories*). En el Worker, *Settings → Variables and secrets*: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (marcado como secreto) y `ALLOWED_DOMAINS` = `ousia.lat`.
 3. **Conectar el panel.** En `admin/config.yml`, descomentar `base_url` y poner la dirección del paso 1.
 4. **Invitar a Alexander.** En el repositorio: *Settings → Collaborators → Add people*. Él acepta la invitación desde su correo.
 

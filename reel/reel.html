@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Ousia</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@500;700;800&family=Yellowtail&display=block" rel="stylesheet">
+<style>
+:root{--black:#0a0a0b;--ink:#141216;--violet:#5b3fa6;--violet-2:#7b5ad6;--neon:#9b00ff;--green:#62c332;--green-neon:#38ff00;--paper:#f2f1f4;
+  --display:"Unbounded",sans-serif;--body:"Manrope",sans-serif;--script:"Yellowtail",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--body);color:#fff}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.h{font-family:var(--display);font-weight:900;line-height:1.02;letter-spacing:-.02em}
+.s{font-family:var(--script);font-weight:400}
+.stars{position:absolute;inset:-100px}
+.stars i{position:absolute;border-radius:50%;background:#fff}
+.chip{display:inline-block;padding:16px 30px;border-radius:999px;font:800 34px var(--body);letter-spacing:.02em}
+.word{display:inline-block;will-change:transform}
+.card{position:absolute;border-radius:40px;overflow:hidden;box-shadow:0 60px 90px -30px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.9)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.tile{position:absolute;width:300px;height:300px;border-radius:44px;background:#fff;display:grid;place-items:center;padding:34px;
+  box-shadow:0 4px 0 #e2deea inset,0 14px 0 #c9c1db,0 40px 60px -20px rgba(40,20,90,.45)}
+.tile img{max-width:100%;max-height:100%;object-fit:contain}
+.mask-iso{-webkit-mask:url(../assets/img/brand/isotipo.png) center/contain no-repeat;mask:url(../assets/img/brand/isotipo.png) center/contain no-repeat}
+.mask-logo{-webkit-mask:url(../assets/img/brand/logo-ousia.png) center/contain no-repeat;mask:url(../assets/img/brand/logo-ousia.png) center/contain no-repeat}
+#wipe{position:absolute;inset:0;pointer-events:none;z-index:50}
+#bar{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,var(--green),var(--green-neon));z-index:60}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · GANCHO (0–4 s) -->
+  <section class="scene" id="s1" style="background:radial-gradient(circle at 50% 62%,#8a63ff 0,#5b3fa6 38%,#2a1a55 80%)">
+    <div class="stars" id="st1"></div>
+    <div class="abs mask-iso" id="s1iso" style="width:1300px;height:900px;left:-110px;top:820px;background:rgba(255,255,255,.07)"></div>
+    <div class="abs c h" style="top:260px;font-size:112px">
+      <div><span class="word" id="s1a">¿Tu</span> <span class="word" id="s1b">marca</span></div>
+      <div><span class="word" id="s1c">dice</span> <span class="word" id="s1d" style="color:var(--green-neon)">quién</span></div>
+      <div><span class="word" id="s1e" style="color:var(--green-neon)">sos?</span></div>
+    </div>
+    <img class="abs" id="conrado1" src="../assets/img/brand/conrado.png" style="width:660px;left:210px;top:860px">
+  </section>
+
+  <!-- 2 · PROBLEMA (4–8 s) -->
+  <section class="scene" id="s2" style="background:var(--green)">
+    <div class="abs" id="s2grid" style="inset:-200px;background-image:radial-gradient(rgba(0,0,0,.12) 3px,transparent 3.5px);background-size:60px 60px"></div>
+    <div class="abs c h" style="top:330px;font-size:96px;color:var(--black)">
+      <div><span class="word" id="s2a">Una marca</span></div>
+      <div><span class="word" id="s2b">sin diseño</span></div>
+    </div>
+    <div class="abs c h" id="s2c" style="top:720px;font-size:72px;color:var(--black);font-weight:800"></div>
+    <div class="abs c" style="top:1180px">
+      <span class="chip" id="s2chip" style="background:var(--black);color:#fff;font-size:44px;padding:26px 48px">…nadie la recuerda.</span>
+    </div>
+    <div class="abs mask-iso" id="s2iso" style="width:420px;height:290px;left:330px;top:1400px;background:var(--black)"></div>
+  </section>
+
+  <!-- 3 · IDEA (8–12 s) -->
+  <section class="scene" id="s3" style="background:radial-gradient(circle at 50% 50%,#1d1236 0,var(--black) 65%)">
+    <div class="stars" id="st3"></div>
+    <div class="abs mask-iso" id="s3iso" style="width:600px;height:412px;left:240px;top:700px;background:linear-gradient(140deg,#fff,#cdb8ff 50%,var(--violet-2));filter:drop-shadow(0 0 40px rgba(155,0,255,.9))"></div>
+    <div class="abs c h" style="top:280px;font-size:80px">
+      <div><span class="word" id="s3a">El diseño</span></div>
+      <div><span class="word" id="s3b">no es <s style="text-decoration-color:var(--green-neon);text-decoration-thickness:12px">decoración</s>.</span></div>
+    </div>
+    <div class="abs c h" style="top:1330px;font-size:84px;text-shadow:0 8px 30px rgba(0,0,0,.8)">
+      <div><span class="word" id="s3c">Es lo primero</span></div>
+      <div><span class="word" id="s3d">que ven</span></div>
+      <div><span class="word s" id="s3e" style="font-size:150px;color:var(--green-neon);font-weight:400;letter-spacing:0">de vos.</span></div>
+    </div>
+  </section>
+
+  <!-- 4 · TRABAJOS (12–18 s) -->
+  <section class="scene" id="s4" style="background:linear-gradient(170deg,#2a1a55 0,#5b3fa6 55%,#7b5ad6 100%)">
+    <div class="stars" id="st4"></div>
+    <div class="abs c h" id="s4t" style="top:210px;font-size:66px">
+      <div>Tu marca,</div><div style="color:var(--green-neon)">en todos lados</div>
+    </div>
+    <div id="cards"></div>
+    <div class="abs c" style="top:1480px"><span class="chip" id="s4chip" style="background:var(--green-neon);color:var(--black);font-size:46px;padding:22px 46px">Indumentaria</span></div>
+  </section>
+
+  <!-- 5 · CLIENTES (18–22 s) -->
+  <section class="scene" id="s5" style="background:var(--paper);color:var(--ink)">
+    <div class="abs" style="inset:0;background:radial-gradient(circle at 80% 10%,rgba(155,0,255,.18),transparent 50%),radial-gradient(circle at 10% 95%,rgba(98,195,50,.25),transparent 50%)"></div>
+    <div class="abs c h" id="s5t" style="top:230px;font-size:64px">
+      <div>Marcas que ya</div><div>encontraron su</div>
+      <div class="s" style="font-size:150px;color:var(--violet);font-weight:400;letter-spacing:0;margin-top:-10px">esencia</div>
+    </div>
+    <div id="tiles"></div>
+  </section>
+
+  <!-- 6 · ALEXANDER (22–26 s) -->
+  <section class="scene" id="s6" style="background:var(--black)">
+    <div class="abs" id="s6blob" style="width:1100px;height:1100px;left:-10px;top:120px;border-radius:50%;background:radial-gradient(circle,#7b5ad6 0,#5b3fa6 40%,transparent 70%)"></div>
+    <div class="card" id="alex" style="width:560px;height:800px;left:260px;top:280px"><img src="../assets/img/brand/alexander.webp" style="object-position:50% 20%"></div>
+    <div class="abs c" id="s6hi" style="top:1110px"><span class="s" style="font-size:110px;color:var(--green-neon)">Hola, soy</span></div>
+    <div class="abs c h" id="s6name" style="top:1240px;font-size:78px">Alexander Silveira</div>
+    <div class="abs c" id="s6role" style="top:1350px;font:700 36px var(--body);color:#d9d0ff">Diseñador gráfico · Comunicación Visual</div>
+    <div class="abs c" style="top:1440px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:0 110px">
+      <span class="chip s6chip" style="background:var(--violet);color:#fff">Artigas</span>
+      <span class="chip s6chip" style="background:var(--violet);color:#fff">Ciudad de la Costa</span>
+      <span class="chip s6chip" style="background:var(--green);color:var(--black)">Uruguay · Brasil</span>
+    </div>
+  </section>
+
+  <!-- 7 · CIERRE (26–30 s) -->
+  <section class="scene" id="s7" style="background:radial-gradient(circle at 50% 40%,#8a63ff 0,#5b3fa6 40%,#1d1236 100%)">
+    <div class="stars" id="st7"></div>
+    <div class="abs mask-logo" id="s7logo" style="width:840px;height:306px;left:120px;top:250px;background:#fff;filter:drop-shadow(0 12px 0 rgba(0,0,0,.25))"></div>
+    <div class="abs c h" id="s7a" style="top:640px;font-size:72px">No es solo diseño.</div>
+    <div class="abs c s" id="s7b" style="top:720px;font-size:170px;color:var(--green-neon)">Es esencia.</div>
+    <div class="abs c" id="s7cta" style="top:1000px">
+      <div style="font:800 40px var(--body);margin-bottom:26px;color:#e9e2ff">Conocé el estudio en</div>
+      <span id="s7url" style="display:inline-block;padding:30px 70px;border-radius:999px;background:#fff;color:var(--violet);font:900 96px var(--display);letter-spacing:-.02em;box-shadow:0 14px 0 #3f2a7a">ousia.lat</span>
+      <div style="margin-top:44px;font:800 40px var(--body)">Pedí tu presupuesto · <span style="color:var(--green-neon)">@ousia_design</span></div>
+    </div>
+    <img class="abs" id="conrado7" src="../assets/img/brand/conrado.png" style="width:440px;left:600px;top:1360px">
+  </section>
+
+  <div id="wipe"></div>
+  <div id="bar"></div>
+</div>
+
+<script>
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eIn = x => x * x * x;
+const eBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const eElastic = x => x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI / 3)) + 1;
+const lerp = (a, b, x) => a + (b - a) * x;
+const BEAT = .5;
+const pulse = t => Math.exp(-((t % BEAT) / BEAT) * 6);   // golpe en cada tiempo
+
+// pop: entra con rebote en t0
+function pop(el, t, t0, d = .45, from = 60) {
+  const p = prog(t, t0, t0 + d), e = eBack(p);
+  el.style.opacity = clamp(p * 3);
+  el.style.transform = `translateY(${(1 - e) * from}px) scale(${lerp(.6, 1, e)})`;
+}
+
+// estrellas deterministas
+function stars(id, n, seed) {
+  let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const box = $(id); let h = "";
+  for (let i = 0; i < n; i++) {
+    const z = r() * 4 + 1.5, c = r() < .15 ? "#b6ff9c" : r() < .3 ? "#cbb8ff" : "#fff";
+    h += `<i style="left:${r() * 1280}px;top:${r() * 2120}px;width:${z}px;height:${z}px;background:${c};opacity:${.3 + r() * .7}"></i>`;
+  }
+  box.innerHTML = h;
+}
+["st1", "st3", "st4", "st7"].forEach((id, i) => stars(id, 140, 11 + i * 97));
+
+// ---------- escena 2: palabra que se desvanece ----------
+const fade = "pasa desapercibida";
+$("s2c").innerHTML = fade.split("").map(ch => `<span class="lt" style="display:inline-block;white-space:pre">${ch}</span>`).join("");
+const letters = [...document.querySelectorAll("#s2c .lt")];
+
+// ---------- escena 4: trabajos ----------
+const WORKS = [
+  ["remera-modelo.webp", "Indumentaria", "50% 25%"],
+  ["jeep.webp", "Ploteo vehicular", "50% 50%"],
+  ["senal-reunion.webp", "Señalética", "50% 50%"],
+  ["revistas.webp", "Diseño editorial", "50% 50%"],
+  ["papeleria.webp", "Papelería", "50% 50%"],
+  ["surf.webp", "Producto y merch", "50% 40%"],
+];
+$("cards").innerHTML = WORKS.map((w, i) =>
+  `<div class="card wk" style="width:860px;height:1000px;left:110px;top:430px"><img src="../assets/img/portfolio/${w[0]}" style="object-position:${w[2]}"></div>`).join("");
+const cards = [...document.querySelectorAll(".wk")];
+
+// ---------- escena 5: logos ----------
+const LOGOS = ["kora-de-dragon", "amora", "oasis", "rival", "coa-artigas", "senalarte", "vista-cadiao", "er-desarrollo-web"];
+$("tiles").innerHTML = LOGOS.map(l => `<div class="tile lg"><img src="../assets/img/logos/${l}.webp"></div>`).join("") +
+  `<div class="tile lg" style="background:#0b0807;padding:14px;box-shadow:0 14px 0 #1f4a3d,0 40px 60px -20px rgba(40,20,90,.45)"><img src="../assets/img/roman/roman-01.webp" style="width:100%;height:100%;object-fit:cover;border-radius:30px"></div>`;
+const tiles = [...document.querySelectorAll(".lg")];
+tiles.forEach((el, i) => { el.style.left = (75 + (i % 3) * 330) + "px"; el.style.top = (720 + Math.floor(i / 3) * 340) + "px"; });
+
+// ---------- escenas ----------
+const SCENES = [["s1", 0, 4], ["s2", 4, 8], ["s3", 8, 12], ["s4", 12, 18], ["s5", 18, 22], ["s6", 22, 26], ["s7", 26, 30.1]];
+const WIPES = ["#38ff00", "#9b00ff", "#38ff00", "#9b00ff", "#38ff00", "#ffffff"];
+
+function render(t) {
+  for (const [id, a, b] of SCENES) $(id).style.opacity = t >= a && t < b ? 1 : 0;
+  $("bar").style.width = (t / 30 * 1080) + "px";
+
+  // transición: círculo que cubre y descubre en cada corte
+  const cuts = [4, 8, 12, 18, 22, 26];
+  let w = "";
+  cuts.forEach((c, i) => {
+    const p = prog(t, c - .3, c + .3);
+    if (p > 0 && p < 1) {
+      const r = p < .5 ? eIn(p * 2) * 1250 : (1 - eOut((p - .5) * 2)) * 1250;
+      const cx = i % 2 ? 900 : 180, cy = i % 2 ? 300 : 1650;
+      w = `radial-gradient(circle at ${cx}px ${cy}px, ${WIPES[i]} ${r * 1.8}px, transparent ${r * 1.8 + 2}px)`;
+    }
+  });
+  $("wipe").style.background = w;
+
+  // ---- 1 ----
+  if (t < 4.4) {
+    ["s1a", "s1b", "s1c", "s1d", "s1e"].forEach((id, i) => pop($(id), t, .15 + i * .25, .45, 80));
+    const c = $("conrado1"), p = eElastic(prog(t, 1.4, 2.6));
+    c.style.transform = `translateY(${(1 - p) * 900}px) rotate(${Math.sin(t * 5) * 4 * prog(t, 2, 3)}deg) scale(${1 + pulse(t) * .03 * prog(t, 2, 3)})`;
+    $("s1iso").style.transform = `rotate(${t * 6}deg) scale(${1 + t * .03})`;
+    $("st1").style.transform = `translateY(${-t * 20}px)`;
+  }
+  // ---- 2 ----
+  if (t >= 3.6 && t < 8.4) {
+    const u = t - 4;
+    pop($("s2a"), t, 4.15, .4, 90); pop($("s2b"), t, 4.45, .4, 90);
+    letters.forEach((l, i) => {
+      const inP = eOut(prog(t, 4.9 + i * .025, 5.3 + i * .025));
+      const out = prog(t, 6.1 + i * .05, 6.6 + i * .05);
+      l.style.opacity = inP * (1 - out);
+      l.style.filter = `blur(${out * 14}px)`;
+      l.style.transform = `translateY(${(1 - inP) * 40 - out * 60}px)`;
+    });
+    const ch = $("s2chip"), p = eBack(prog(t, 6.9, 7.3));
+    ch.style.opacity = clamp(p * 2); ch.style.display = "inline-block";
+    ch.style.transform = `scale(${p}) rotate(${(1 - p) * -8 - 2}deg)`;
+    $("s2grid").style.transform = `translate(${u * 18}px, ${u * 12}px)`;
+    const ip = eBack(prog(t, 4.3, 4.9));
+    $("s2iso").style.transform = `scale(${ip}) rotate(${u * 25}deg)`;
+  }
+  // ---- 3 ----
+  if (t >= 7.6 && t < 12.4) {
+    const u = t - 8;
+    pop($("s3a"), t, 8.15, .45); pop($("s3b"), t, 8.5, .45);
+    pop($("s3c"), t, 9.6, .45); pop($("s3d"), t, 9.9, .45);
+    const p = eElastic(prog(t, 10.3, 11.1));
+    $("s3e").style.opacity = clamp(p * 2); $("s3e").style.transform = `scale(${p}) rotate(-6deg)`;
+    const ip = eOut(prog(t, 8, 9));
+    $("s3iso").style.opacity = ip;
+    $("s3iso").style.transform = `rotate(${u * 40 - 90 * (1 - ip)}deg) scale(${(.5 + ip * .5) * (1 + pulse(t) * .05)})`;
+    $("st3").style.transform = `scale(${1 + u * .05})`;
+  }
+  // ---- 4 ----
+  if (t >= 11.6 && t < 18.4) {
+    const u = t - 12;
+    pop($("s4t"), t, 12.1, .45);
+    const idx = clamp(Math.floor((t - 12.3) / .95), 0, WORKS.length - 1);
+    cards.forEach((c, i) => {
+      const a = 12.3 + i * .95, p = eBack(prog(t, a, a + .45));
+      const leave = eIn(prog(t, a + .95, a + 1.3));
+      const side = i % 2 ? 1 : -1;
+      c.style.opacity = i === WORKS.length - 1 ? clamp(p * 3) : clamp(p * 3) * (1 - leave);
+      c.style.zIndex = i;
+      c.style.transform = `perspective(1600px) translateX(${(1 - p) * side * -900 + leave * side * 300}px) ` +
+        `rotateY(${(1 - p) * side * 40}deg) rotateZ(${side * (2 + (1 - p) * 8) + leave * side * 6}deg) scale(${1 - leave * .15 + pulse(t) * .012})`;
+      c.querySelector("img").style.transform = `scale(${1.12 - prog(t, a, a + 1.4) * .1})`;
+    });
+    const chip = $("s4chip");
+    chip.textContent = WORKS[idx][1];
+    const cp = eBack(prog(t, 12.3 + idx * .95 + .15, 12.3 + idx * .95 + .45));
+    chip.style.transform = `scale(${cp}) rotate(${idx % 2 ? 3 : -3}deg)`;
+    $("st4").style.transform = `translateY(${-u * 40}px)`;
+  }
+  // ---- 5 ----
+  if (t >= 17.6 && t < 22.4) {
+    pop($("s5t"), t, 18.15, .5);
+    tiles.forEach((el, i) => {
+      const a = 18.6 + i * .17, p = eBack(prog(t, a, a + .4));
+      const bob = Math.sin((t - a) * 3 + i) * 8 * prog(t, a + .4, a + 1);
+      el.style.opacity = clamp(p * 3);
+      el.style.transform = `translateY(${(1 - p) * 120 + bob}px) scale(${lerp(.3, 1, p)}) rotate(${(1 - p) * (i % 2 ? 14 : -14)}deg)`;
+    });
+  }
+  // ---- 6 ----
+  if (t >= 21.6 && t < 26.4) {
+    const u = t - 22;
+    const p = eBack(prog(t, 22.1, 22.7));
+    $("alex").style.transform = `perspective(1400px) rotateY(${(1 - p) * 60 + Math.sin(u * 1.5) * 5}deg) rotateZ(${-3 + Math.sin(u) * 1.5}deg) scale(${lerp(.5, 1, p)})`;
+    $("alex").style.opacity = clamp(p * 3);
+    pop($("s6hi"), t, 22.6, .45); pop($("s6name"), t, 22.9, .45); pop($("s6role"), t, 23.2, .45, 30);
+    document.querySelectorAll(".s6chip").forEach((c, i) => pop(c, t, 23.6 + i * .25, .4, 50));
+    $("s6blob").style.transform = `scale(${1 + Math.sin(u * 2) * .06 + pulse(t) * .04})`;
+  }
+  // ---- 7 ----
+  if (t >= 25.6) {
+    const u = t - 26;
+    const lp = eElastic(prog(t, 26.1, 27));
+    $("s7logo").style.opacity = clamp(lp * 2);
+    $("s7logo").style.transform = `scale(${lp}) rotate(${(1 - lp) * -15}deg)`;
+    pop($("s7a"), t, 26.6, .4); pop($("s7b"), t, 26.9, .5);
+    $("s7b").style.transform += " rotate(-5deg)";
+    pop($("s7cta"), t, 27.4, .5, 80);
+    $("s7url").style.transform = `scale(${1 + pulse(t) * .05 * prog(t, 27.9, 28)})`;
+    $("s7url").style.boxShadow = `0 14px 0 #3f2a7a, 0 0 ${40 + pulse(t) * 60}px rgba(56,255,0,${.35 + pulse(t) * .4})`;
+    const cp = eOut(prog(t, 27.2, 27.9));
+    $("conrado7").style.transform = `translateY(${(1 - cp) * 700}px) rotate(${-12 + Math.sin(u * 6) * 8}deg)`;
+    $("st7").style.transform = `rotate(${u * 3}deg) scale(1.1)`;
+  }
+}
+window.render = render;
+render(0);
+</script>
+</body>
+</html>
